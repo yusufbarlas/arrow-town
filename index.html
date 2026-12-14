@@ -13,7 +13,6 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arrow Town">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -70,6 +69,8 @@ h1,h2,h3,.brand{font-family:"Baloo 2",Nunito,sans-serif}
 
 <style>
 .sbox{position:relative}
+.mat{position:absolute;width:30px;height:30px;z-index:40;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(40,30,20,.3))}.mat svg{width:100%;height:100%;display:block}
+.sbox.bump{animation:bump .22s ease-out}@keyframes bump{40%{transform:scale(1.025)}}
 .scene{border-radius:18px;overflow:hidden;display:block;width:100%;height:auto}
 .tod{position:absolute;top:8px;right:8px;display:flex;gap:2px;background:rgba(42,36,51,.55);border-radius:999px;padding:3px}
 .tod button{border:0;background:none;color:#F3EEE6;font-size:12px;font-weight:800;border-radius:999px;padding:4px 9px;min-height:30px}
@@ -350,7 +351,7 @@ const POP=[6,24,60];
 const PLOTS=[[922, 120, 85, 37, "r", 0], [787, 131, 94, 40, "r", 0], [1014, 132, 98, 38, "r", 0], [710, 176, 84, 39, "r", 0], [1167, 199, 80, 31, "r", 0], [851, 207, 94, 41, "r", 0], [943, 222, 94, 42, "r", 0], [335, 229, 102, 43, "v", 0], [667, 232, 90, 41, "r", 1], [1024, 245, 87, 45, "r", 0], [219, 270, 109, 47, "v", 0], [762, 274, 98, 44, "r", 1], [418, 279, 103, 52, "v", 0], [901, 302, 102, 45, "r", 1], [601, 324, 94, 47, "a", 0], [300, 333, 114, 49, "v", 0], [684, 350, 91, 47, "a", 0], [533, 384, 85, 49, "a", 0], [800, 388, 98, 51, "a", 1], [482, 418, 92, 66, "a", 0], [1194, 405, 88, 45, "a", 0], [1037, 418, 95, 47, "a", 0], [594, 462, 98, 54, "a", 1], [1222, 465, 92, 44, "a", 0], [711, 478, 96, 45, "a", 1], [1043, 478, 98, 47, "a", 0], [371, 479, 103, 51, "v", 1], [1200, 532, 106, 58, "a", 0], [983, 532, 120, 53, "a", 0], [508, 547, 118, 68, "v", 1], [672, 574, 97, 58, "v", 1], [1133, 593, 117, 62, "v", 0], [828, 599, 127, 67, "v", 1], [974, 661, 129, 68, "v", 0], [1192, 258, 100, 40, "r", 0]];
 const XB=[{"name": "Kebapçı", "floors": 2, "map": 1, "pop": 8, "big": 0}, {"name": "Tatlıcı", "floors": 2, "map": 1, "pop": 8, "big": 0}, {"name": "Kafe", "floors": 2, "map": 1, "pop": 8, "big": 0}, {"name": "Suşici", "floors": 2, "map": 1, "pop": 8, "big": 0}, {"name": "Pizzacı", "floors": 2, "map": 1, "pop": 8, "big": 0}, {"name": "Dondurmacı", "floors": 2, "map": 1, "pop": 8, "big": 0}, {"name": "Okul", "floors": 4, "map": 1, "pop": 30, "big": 0}, {"name": "AVM", "floors": 4, "map": 1, "pop": 40, "big": 0}, {"name": "Lunapark", "floors": 8, "map": 1, "pop": 120, "big": 1}, {"name": "Göl evi", "floors": 2, "map": 2, "pop": 10, "big": 0}, {"name": "İskele kafe", "floors": 2, "map": 2, "pop": 12, "big": 0}, {"name": "Yüzme havuzu", "floors": 4, "map": 2, "pop": 30, "big": 0}, {"name": "Futbol sahası", "floors": 4, "map": 2, "pop": 40, "big": 0}, {"name": "Taş ev", "floors": 2, "map": 3, "pop": 10, "big": 0}, {"name": "Dağ evi", "floors": 2, "map": 3, "pop": 12, "big": 0}, {"name": "Teleferik", "floors": 4, "map": 3, "pop": 40, "big": 0}, {"name": "Dağ oteli", "floors": 6, "map": 3, "pop": 70, "big": 0}, {"name": "Balık restoranı", "floors": 2, "map": 4, "pop": 14, "big": 0}, {"name": "Balık hali", "floors": 4, "map": 4, "pop": 40, "big": 0}, {"name": "Liman oteli", "floors": 6, "map": 4, "pop": 70, "big": 0}, {"name": "Konteyner deposu", "floors": 6, "map": 4, "pop": 60, "big": 1}, {"name": "Ofis plazası", "floors": 6, "map": 5, "pop": 90, "big": 0}, {"name": "Gökdelen", "floors": 8, "map": 5, "pop": 150, "big": 0}, {"name": "Büyük AVM", "floors": 6, "map": 5, "pop": 110, "big": 1}, {"name": "Stadyum", "floors": 8, "map": 5, "pop": 160, "big": 1}];
 const XI=[{"k": "kebap", "n": 2, "h": 380, "f": 1.0, "ar": [1.2514, 1.3438], "nm": ["Kebapçı · 1. tasarım", "Kebapçı · 2. tasarım"]}, {"k": "tatli", "n": 2, "h": 380, "f": 1.0, "ar": [1.1753, 1.1835], "nm": ["Tatlıcı · 1. tasarım", "Tatlıcı · 2. tasarım"]}, {"k": "kafe", "n": 2, "h": 380, "f": 1.0, "ar": [1.4696, 1.4601], "nm": ["Kafe · 1. tasarım", "Kafe · 2. tasarım"]}, {"k": "susi", "n": 2, "h": 380, "f": 1.0, "ar": [1.1943, 1.2], "nm": ["Suşici · 1. tasarım", "Suşici · 2. tasarım"]}, {"k": "pizza", "n": 2, "h": 380, "f": 1.0, "ar": [1.1084, 1.08], "nm": ["Pizzacı · 1. tasarım", "Pizzacı · 2. tasarım"]}, {"k": "dondurma", "n": 2, "h": 380, "f": 1.0, "ar": [1.1013, 1.2006], "nm": ["Dondurmacı · 1. tasarım", "Dondurmacı · 2. tasarım"]}, {"k": "okul", "n": 2, "h": 460, "f": 1.0, "ar": [1.2404, 1.0954], "nm": ["Okul · 1. tasarım", "Okul · 2. tasarım"]}, {"k": "avm", "n": 2, "h": 460, "f": 1.0, "ar": [1.1408, 1.2715], "nm": ["AVM · 1. tasarım", "AVM · 2. tasarım"]}, {"k": "lunapark", "n": 2, "h": 414, "f": 1.0, "ar": [1.3559, 1.5459], "nm": ["Lunapark · 1. tasarım", "Lunapark · 2. tasarım"]}, {"k": "golev", "n": 2, "h": 380, "f": 1.0, "ar": [1.2192, 1.2845], "nm": ["Göl evi · 1. tasarım", "Göl evi · 2. tasarım"]}, {"k": "iskele", "n": 2, "h": 380, "f": 1.0, "ar": [1.2687, 1.284], "nm": ["İskele kafe · 1. tasarım", "İskele kafe · 2. tasarım"]}, {"k": "havuz", "n": 2, "h": 397, "f": 1.0, "ar": [1.614, 1.5972], "nm": ["Yüzme havuzu · 1. tasarım", "Yüzme havuzu · 2. tasarım"]}, {"k": "futbol", "n": 2, "h": 416, "f": 1.0, "ar": [1.5385, 1.4024], "nm": ["Futbol sahası · 1. tasarım", "Futbol sahası · 2. tasarım"]}, {"k": "tasev", "n": 2, "h": 380, "f": 1.0, "ar": [1.0776, 1.2276], "nm": ["Taş ev · 1. tasarım", "Taş ev · 2. tasarım"]}, {"k": "dagevi", "n": 2, "h": 380, "f": 1.0, "ar": [1.1529, 1.2793], "nm": ["Dağ evi · 1. tasarım", "Dağ evi · 2. tasarım"]}, {"k": "teleferik", "n": 2, "h": 460, "f": 1.0, "ar": [1.465, 1.3735], "nm": ["Teleferik · 1. tasarım", "Teleferik · 2. tasarım"]}, {"k": "otel", "n": 2, "h": 460, "f": 1.0, "ar": [1.1026, 1.2573], "nm": ["Dağ oteli · 1. tasarım", "Dağ oteli · 2. tasarım"]}, {"k": "balikrest", "n": 2, "h": 380, "f": 1.0, "ar": [1.3855, 1.2546], "nm": ["Balık restoranı · 1. tasarım", "Balık restoranı · 2. tasarım"]}, {"k": "balikhali", "n": 2, "h": 427, "f": 1.0, "ar": [1.4984, 1.2898], "nm": ["Balık hali · 1. tasarım", "Balık hali · 2. tasarım"]}, {"k": "limanotel", "n": 2, "h": 540, "f": 0.8, "ar": [0.7253, 0.6793], "nm": ["Liman oteli · 1. tasarım", "Liman oteli · 2. tasarım"]}, {"k": "depo", "n": 2, "h": 351, "f": 1.0, "ar": [1.8254, 1.5862], "nm": ["Konteyner deposu · 1. tasarım", "Konteyner deposu · 2. tasarım"]}, {"k": "plaza", "n": 2, "h": 540, "f": 0.8, "ar": [0.7407, 0.6849], "nm": ["Ofis plazası · 1. tasarım", "Ofis plazası · 2. tasarım"]}, {"k": "gokdelen", "n": 2, "h": 540, "f": 0.8, "ar": [0.4846, 0.4194], "nm": ["Gökdelen · 1. tasarım", "Gökdelen · 2. tasarım"]}, {"k": "buyukavm", "n": 2, "h": 416, "f": 1.0, "ar": [1.5385, 1.1916], "nm": ["Büyük AVM · 1. tasarım", "Büyük AVM · 2. tasarım"]}, {"k": "stadyum", "n": 2, "h": 440, "f": 1.0, "ar": [1.3105, 1.1447], "nm": ["Stadyum · 1. tasarım", "Stadyum · 2. tasarım"]}];
-const MP={"1": [[1006, 92, 81, 46, 0], [348, 109, 135, 73, 1], [844, 98, 83, 45, 0], [928, 138, 82, 45, 0], [541, 143, 76, 41, 0], [1147, 194, 225, 114, 1], [739, 166, 78, 43, 0], [202, 188, 130, 67, 0], [463, 185, 88, 46, 0], [822, 206, 85, 43, 0], [348, 251, 82, 46, 0], [122, 253, 80, 45, 0], [948, 267, 84, 45, 0], [269, 295, 89, 45, 0], [1035, 307, 79, 48, 0], [1237, 325, 67, 38, 0], [974, 392, 85, 45, 0], [1257, 400, 68, 40, 0], [436, 437, 94, 51, 0], [897, 435, 83, 46, 0], [1088, 447, 83, 46, 0], [347, 484, 95, 50, 0], [1241, 486, 86, 46, 0], [1012, 492, 86, 48, 0], [574, 504, 90, 50, 0], [779, 502, 81, 46, 0], [177, 559, 158, 84, 1], [1172, 559, 145, 75, 1], [894, 558, 84, 45, 0], [467, 562, 84, 47, 0], [816, 599, 90, 46, 0], [548, 605, 85, 46, 0], [1021, 650, 154, 82, 1], [342, 641, 118, 62, 0], [443, 687, 97, 51, 0], [895, 695, 93, 47, 0]], "2": [[858, 83, 63, 44, 0], [1021, 98, 56, 40, 0], [744, 128, 118, 66, 0], [1100, 130, 62, 53, 0], [950, 135, 78, 44, 0], [1022, 173, 79, 47, 0], [859, 186, 76, 42, 0], [1162, 215, 77, 60, 0], [762, 248, 66, 58, 0], [853, 280, 54, 28, 0], [1026, 288, 58, 37, 0], [1206, 289, 54, 40, 0], [666, 303, 61, 43, 0], [1096, 330, 79, 49, 0], [764, 330, 61, 45, 0], [924, 347, 100, 60, 0], [1041, 374, 58, 45, 0], [1208, 383, 54, 30, 0], [835, 407, 58, 35, 0], [967, 407, 57, 36, 0], [1129, 424, 47, 35, 0], [758, 453, 99, 57, 0], [1223, 486, 79, 48, 0], [822, 498, 52, 34, 0], [658, 512, 49, 37, 0], [1156, 525, 63, 32, 0], [714, 542, 62, 36, 0], [1115, 585, 156, 88, 1], [920, 554, 53, 33, 0], [1219, 564, 54, 31, 0], [831, 610, 86, 45, 0], [1001, 606, 62, 38, 0], [920, 685, 108, 70, 0], [721, 666, 67, 47, 0], [540, 420, 246, 118, 1], [340, 533, 214, 96, 1]], "3": [[907, 161, 182, 57, 1], [212, 279, 119, 66, 0], [364, 268, 74, 42, 0], [982, 286, 94, 51, 0], [420, 295, 70, 43, 0], [594, 307, 72, 52, 0], [906, 319, 94, 42, 0], [501, 324, 74, 37, 0], [1066, 335, 97, 54, 0], [322, 354, 74, 48, 0], [919, 388, 214, 56, 1], [596, 428, 66, 42, 0], [914, 453, 80, 45, 0], [1161, 485, 154, 85, 1], [380, 512, 162, 102, 1], [499, 496, 106, 65, 0], [980, 510, 62, 35, 0], [1040, 550, 64, 36, 0], [601, 580, 124, 81, 1], [896, 590, 128, 70, 0], [1121, 637, 134, 74, 1], [480, 147, 160, 64, 1]], "4": [[1070, 59, 108, 66, 0], [863, 49, 81, 47, 0], [440, 101, 132, 80, 1], [935, 128, 188, 106, 1], [694, 104, 48, 59, 0], [774, 102, 77, 52, 0], [1235, 123, 115, 69, 0], [538, 166, 134, 80, 1], [321, 169, 116, 70, 0], [1132, 187, 119, 71, 0], [797, 236, 82, 48, 0], [1033, 249, 104, 60, 0], [633, 249, 93, 54, 0], [1261, 270, 92, 61, 0], [558, 290, 83, 51, 0], [710, 289, 84, 48, 0], [895, 288, 68, 42, 0], [1166, 318, 73, 49, 0], [959, 323, 84, 50, 0], [634, 330, 84, 50, 0], [833, 372, 134, 79, 1], [491, 381, 146, 88, 1], [1025, 363, 76, 46, 0], [731, 395, 62, 39, 0], [921, 428, 67, 42, 0], [792, 432, 66, 38, 0], [1164, 460, 87, 54, 0], [662, 480, 140, 86, 1], [1066, 517, 78, 46, 0], [798, 552, 93, 54, 0], [1145, 591, 121, 73, 0]], "5": [[891, 87, 108, 46, 0], [788, 135, 141, 82, 1], [988, 123, 78, 50, 0], [381, 157, 82, 46, 0], [909, 166, 79, 46, 0], [1105, 184, 94, 64, 0], [313, 199, 80, 53, 0], [684, 196, 77, 46, 0], [856, 202, 78, 44, 0], [451, 206, 74, 46, 0], [1041, 274, 194, 114, 1], [1196, 239, 94, 58, 0], [236, 240, 65, 56, 0], [369, 253, 90, 54, 0], [551, 270, 93, 55, 0], [158, 276, 90, 52, 0], [463, 320, 110, 65, 0], [248, 319, 88, 53, 0], [1186, 356, 156, 94, 1], [170, 363, 77, 50, 0], [357, 381, 88, 52, 0], [1026, 405, 81, 50, 0], [275, 427, 78, 48, 0], [445, 431, 90, 55, 0], [1127, 463, 121, 72, 0], [191, 469, 76, 51, 0], [357, 480, 85, 53, 0], [989, 542, 204, 119, 1], [575, 504, 87, 52, 0], [287, 519, 86, 57, 0], [99, 525, 89, 53, 0], [485, 591, 192, 95, 1], [186, 579, 88, 53, 0], [830, 650, 88, 54, 0], [319, 654, 94, 57, 0], [395, 696, 84, 50, 0]]};
+const MP={"1": [[1006, 92, 81, 46, 0], [348, 109, 135, 73, 1], [844, 98, 83, 45, 0], [928, 138, 82, 45, 0], [541, 143, 76, 41, 0], [1147, 194, 225, 114, 1], [739, 166, 78, 43, 0], [202, 188, 130, 67, 0], [463, 185, 88, 46, 0], [822, 206, 85, 43, 0], [348, 251, 82, 46, 0], [122, 253, 80, 45, 0], [948, 267, 84, 45, 0], [269, 295, 89, 45, 0], [1035, 307, 79, 48, 0], [1237, 325, 67, 38, 0], [974, 392, 85, 45, 0], [1257, 400, 68, 40, 0], [436, 437, 94, 51, 0], [897, 435, 83, 46, 0], [1088, 447, 83, 46, 0], [347, 484, 95, 50, 0], [1241, 486, 86, 46, 0], [1012, 492, 86, 48, 0], [574, 504, 90, 50, 0], [779, 502, 81, 46, 0], [177, 559, 158, 84, 1], [1172, 559, 145, 75, 1], [894, 558, 84, 45, 0], [467, 562, 84, 47, 0], [816, 599, 90, 46, 0], [548, 605, 85, 46, 0], [1021, 650, 154, 82, 1], [342, 641, 118, 62, 0], [443, 687, 97, 51, 0], [895, 695, 93, 47, 0]], "2": [[858, 83, 63, 44, 0], [1021, 98, 56, 40, 0], [744, 128, 118, 66, 0], [1100, 130, 62, 53, 0], [950, 135, 78, 44, 0], [1022, 173, 79, 47, 0], [859, 186, 76, 42, 0], [1162, 215, 77, 60, 0], [762, 248, 66, 58, 0], [853, 280, 54, 28, 0], [1026, 288, 58, 37, 0], [1206, 289, 54, 40, 0], [666, 303, 61, 43, 0], [1096, 330, 79, 49, 0], [764, 330, 61, 45, 0], [924, 347, 100, 60, 0], [1041, 374, 58, 45, 0], [1208, 383, 54, 30, 0], [835, 407, 58, 35, 0], [967, 407, 57, 36, 0], [1129, 424, 47, 35, 0], [758, 453, 99, 57, 0], [1223, 486, 79, 48, 0], [822, 498, 52, 34, 0], [658, 512, 49, 37, 0], [1156, 525, 63, 32, 0], [714, 542, 62, 36, 0], [1115, 585, 156, 88, 1], [920, 554, 53, 33, 0], [1219, 564, 54, 31, 0], [831, 610, 86, 45, 0], [1001, 606, 62, 38, 0], [920, 685, 108, 70, 0], [721, 666, 67, 47, 0], [540, 420, 246, 118, 1], [340, 533, 214, 96, 1], [915, 232, 80, 45, 0], [1000, 482, 90, 50, 0]], "3": [[907, 161, 182, 57, 1], [212, 279, 119, 66, 0], [364, 268, 74, 42, 0], [982, 286, 94, 51, 0], [420, 295, 70, 43, 0], [594, 307, 72, 52, 0], [906, 319, 94, 42, 0], [501, 324, 74, 37, 0], [1066, 335, 97, 54, 0], [322, 354, 74, 48, 0], [919, 388, 214, 56, 1], [596, 428, 66, 42, 0], [914, 453, 80, 45, 0], [1161, 485, 154, 85, 1], [380, 512, 162, 102, 1], [499, 496, 106, 65, 0], [980, 510, 62, 35, 0], [1040, 550, 64, 36, 0], [601, 580, 124, 81, 1], [896, 590, 128, 70, 0], [1121, 637, 134, 74, 1], [480, 147, 160, 64, 1]], "4": [[1070, 59, 108, 66, 0], [863, 49, 81, 47, 0], [440, 101, 132, 80, 1], [935, 128, 188, 106, 1], [694, 104, 48, 59, 0], [774, 102, 77, 52, 0], [1235, 123, 115, 69, 0], [538, 166, 134, 80, 1], [321, 169, 116, 70, 0], [1132, 187, 119, 71, 0], [797, 236, 82, 48, 0], [1033, 249, 104, 60, 0], [633, 249, 93, 54, 0], [1261, 270, 92, 61, 0], [558, 290, 83, 51, 0], [710, 289, 84, 48, 0], [895, 288, 68, 42, 0], [1166, 318, 73, 49, 0], [959, 323, 84, 50, 0], [634, 330, 84, 50, 0], [833, 372, 134, 79, 1], [491, 381, 146, 88, 1], [1025, 363, 76, 46, 0], [731, 395, 62, 39, 0], [921, 428, 67, 42, 0], [792, 432, 66, 38, 0], [1164, 460, 87, 54, 0], [662, 480, 140, 86, 1], [1066, 517, 78, 46, 0], [798, 552, 93, 54, 0], [1145, 591, 121, 73, 0]], "5": [[891, 87, 108, 46, 0], [788, 135, 141, 82, 1], [988, 123, 78, 50, 0], [381, 157, 82, 46, 0], [909, 166, 79, 46, 0], [1105, 184, 94, 64, 0], [313, 199, 80, 53, 0], [684, 196, 77, 46, 0], [856, 202, 78, 44, 0], [451, 206, 74, 46, 0], [1041, 274, 194, 114, 1], [1196, 239, 94, 58, 0], [236, 240, 65, 56, 0], [369, 253, 90, 54, 0], [551, 270, 93, 55, 0], [158, 276, 90, 52, 0], [463, 320, 110, 65, 0], [248, 319, 88, 53, 0], [1186, 356, 156, 94, 1], [170, 363, 77, 50, 0], [357, 381, 88, 52, 0], [1026, 405, 81, 50, 0], [275, 427, 78, 48, 0], [445, 431, 90, 55, 0], [1127, 463, 121, 72, 0], [191, 469, 76, 51, 0], [357, 480, 85, 53, 0], [989, 542, 204, 119, 1], [575, 504, 87, 52, 0], [287, 519, 86, 57, 0], [99, 525, 89, 53, 0], [485, 591, 192, 95, 1], [186, 579, 88, 53, 0], [830, 650, 88, 54, 0], [319, 654, 94, 57, 0], [395, 696, 84, 50, 0]]};
 XB.forEach((b,i)=>{B.push(b);IMGS.push(XI[i]);POP.push(b.pop)});
 const mapOf=i=>B[i].map||0;
 const pimg=i=>i<3?['v3','a3','r4'][i]:IMGS[i].k+'1';
@@ -368,7 +369,8 @@ function buyExp(m){const pr=expPrice(m);
 const priceOf=(m,big)=>(15+10*m)*(big?2:1);
 function MS(m){S.M=S.M||{};if(!S.M[m]){const L=MP[m];
   const near=L.map((q,j)=>[j,(q[0]-672)**2+(q[1]-400)**2,q[4]]).filter(a=>!a[2]).sort((a,b)=>a[1]-b[1]).slice(0,3).map(a=>a[0]);
-  S.M[m]=L.map((q,j)=>({o:near.includes(j),b:0}))}return S.M[m]}
+  S.M[m]=L.map((q,j)=>({o:near.includes(j),b:0}))}
+  while(S.M[m].length<MP[m].length)S.M[m].push({o:false,b:0});return S.M[m]}
 const PACKS=[{g:50,p:'₺29,99'},{g:150,p:'₺79,99',t:'En popüler'},{g:500,p:'₺199,99',t:'En avantajlı'}];
 
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
@@ -532,7 +534,7 @@ function onTap(e){
   if(blk===null){
     s.alive=false;s.moving=true;for(const c of s.cells)occ.delete(K(c[0],c[1]));combo++;
     if(!S.tut&&S.lvl===1){tutN++;tutPoint()}
-    whoosh();
+    whoosh();flyPiece(s);
     tone(392*Math.pow(2,Math.min(combo,14)/12),.16,'sine',.3);
     praise(combo);
     const end=s.path.length-1-(s.cells.length-1);busy++;
@@ -551,18 +553,58 @@ function onTap(e){
 const TODS=[['sabah','Sabah'],['aksam','Gün batımı'],['gece','Gece'],['auto','Oto']];
 function tod(){if(S.tod!=='auto')return S.tod;const h=new Date().getHours();return h>=6&&h<17?'sabah':h>=17&&h<20?'aksam':'gece'}
 const BFILT={sabah:'',aksam:'sepia(.18) saturate(1.1) brightness(.97)',gece:'brightness(.62) saturate(.8) hue-rotate(-8deg)'};
-let cid=0;
+let cid=0,BIM=null,prog=0,got=0,tok=0;
 function bImg(bi,n,frac,prev,anim){
-  const T=IMGS[bi],ih=T.h,iw=ih*T.ar[n-1],x=640-iw/2,y=700-ih,id='cl'+(cid++);
-  const top=y+ih*(1-frac),ptop=y+ih*(1-prev),go=anim&&!reduce;
-  const an=go?`<animate attributeName="y" from="${ptop}" to="${top}" dur=".9s" fill="freeze"/><animate attributeName="height" from="${ih*prev+4}" to="${ih*frac+4}" dur=".9s" fill="freeze"/>`:'';
-  const scaf=frac<1&&frac>0?`<rect x="${x+20}" y="${top-6}" width="${iw-40}" height="10" rx="5" fill="#4A5A6E" opacity=".8">${go?`<animate attributeName="y" from="${ptop-6}" to="${top-6}" dur=".9s" fill="freeze"/>`:''}</rect>`:'';
-  return `<defs><clipPath id="${id}"><rect x="0" y="${top}" width="1280" height="${ih*frac+4}">${an}</rect></clipPath></defs><image href="iso/${T.k}${n}.webp" x="${x}" y="${y}" width="${iw}" height="${ih}" clip-path="url(#${id})" style="filter:${BFILT[tod()]}"/>${scaf}`;
+  /* sahne telefonda yatay kırpılıyor (slice): bina görünen alana sığacak kadar küçültülür, tepesi kesilmez */
+  const T=IMGS[bi],r=$('scene').getBoundingClientRect();let ih=T.h;
+  if(r.width>0&&r.height>0){const u=1280/r.width,visTop=Math.max(0,720-r.height*u),avail=700-visTop-44*u;ih=Math.min(ih,Math.max(avail,120))}
+  const iw=ih*T.ar[n-1],x=640-iw/2,y=700-ih,id='cl'+(cid++),go=anim&&!reduce;
+  BIM={id,x,y,iw,ih};
+  const s0=go?prev:frac;
+  if(go)setTimeout(()=>{const t0=performance.now(),st=t=>{const k=Math.min((t-t0)/900,1),e=k*k*(3-2*k);clipAt(prev+(frac-prev)*e);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)},0);
+  return `<defs><clipPath id="${id}"><polygon points="${clipPts(s0)}"/></clipPath></defs><image href="iso/${T.k}${n}.webp" x="${x}" y="${y}" width="${iw}" height="${ih}" clip-path="url(#${id})" style="filter:${BFILT[tod()]}"/><polyline id="scaf" points="${scafPts(s0)}" fill="none" stroke="#4A5A6E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity="${s0>0&&s0<1?.8:0}"/>`;
+}
+/* kesik çizgisi izometrik kat düzlemi gibi "V" şeklinde: ortası (ön köşe) aşağıda, yanlar yukarıda */
+function cutY(fr){const{y,iw,ih}=BIM,v=iw/4;return (y-v)+(ih+v)*(1-fr)}
+function clipPts(fr){if(fr<=0)return '0,0 0,0 0,0';const{x,y,iw,ih}=BIM,L=cutY(fr),v=iw/4;
+  return `${x},${L} ${x+iw/2},${L+v} ${x+iw},${L} ${x+iw},${y+ih+4} ${x},${y+ih+4}`}
+function scafPts(fr){const{x,iw}=BIM,L=cutY(Math.max(fr,.001)),v=iw/4,m=iw*.06;
+  return `${x+m},${L+v*.12-4} ${x+iw/2},${L+v-4} ${x+iw-m},${L+v*.12-4}`}
+function clipAt(fr){if(!BIM)return;const c=document.querySelector('#'+BIM.id+' polygon'),sc=$('scene').querySelector('#scaf');
+  if(c)c.setAttribute('points',clipPts(fr));if(sc){sc.setAttribute('points',scafPts(fr));sc.setAttribute('opacity',fr>0&&fr<1?.8:0)}}
+function setProg(to){
+  if(!BIM)return;const T=total(B[S.bi]),from=prog,t0=performance.now(),ms=reduce?0:260;prog=to;
+  const st=t=>{const k=ms?Math.min((t-t0)/ms,1):1,v=from+(to-from)*(1-(1-k)*(1-k));clipAt((S.step+v)/T);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st);
+  const l=$('scene').querySelector('#arsaL');l&&l.remove();
+}
+const PIECE={
+  demir:'<svg viewBox="0 0 40 40"><rect x="3" y="15" width="34" height="10" rx="3" fill="#7D8790" stroke="#4E565E" stroke-width="2.5"/><path d="M9 15v10M17 15v10M25 15v10M33 15v10" stroke="#4E565E" stroke-width="2"/></svg>',
+  tugla:'<svg viewBox="0 0 40 40"><rect x="4" y="11" width="32" height="18" rx="3" fill="#C8775A" stroke="#8E4E37" stroke-width="2.5"/><path d="M4 20h32M20 11v9M12 20v9M28 20v9" stroke="#8E4E37" stroke-width="2"/></svg>',
+  kiremit:'<svg viewBox="0 0 40 40"><path d="M4 26Q4 12 20 12Q36 12 36 26Z" fill="#B5563F" stroke="#7A3424" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 26Q12 17 20 17Q28 17 28 26" fill="none" stroke="#7A3424" stroke-width="2"/></svg>',
+  fidan:'<svg viewBox="0 0 40 40"><path d="M20 36V20" stroke="#6B5235" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="15" r="11" fill="#7C9A7E" stroke="#4F6B51" stroke-width="2.5"/></svg>'};
+function flyPiece(s){
+  if(reduce){got++;setProg(got/snakes.length);return}
+  const app=document.querySelector('.app'),ar=app.getBoundingClientRect(),hr=s.el.head.getBoundingClientRect();
+  const svg=$('scene'),T=total(B[S.bi]),fr=(S.step+(got+1)/snakes.length)/T;
+  const m=svg.getScreenCTM();if(!m||!BIM){got++;return}
+  const pt=svg.createSVGPoint();pt.x=640;pt.y=cutY(fr)+BIM.iw/4;const q=pt.matrixTransform(m);
+  const x0=hr.left+hr.width/2-ar.left,y0=hr.top+hr.height/2-ar.top,x1=q.x-ar.left,y1=q.y-ar.top;
+  const d=document.createElement('div');d.className='mat';d.innerHTML=PIECE[themeKey(B[S.bi],S.step+1)];
+  d.style.left=x0+'px';d.style.top=y0+'px';app.appendChild(d);
+  const dx=x1-x0,dy=y1-y0,mx=dx*.35+(Math.random()-.5)*60,my=dy*.55-70,rot=(Math.random()<.5?-1:1)*(160+Math.random()*200);
+  const my_tok=tok;busy++;
+  const a=d.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:0},
+    {transform:'translate(-50%,-50%) scale(1.15)',opacity:1,offset:.12},
+    {transform:`translate(calc(-50% + ${mx}px),calc(-50% + ${my}px)) rotate(${rot*.5}deg) scale(1)`,offset:.55},
+    {transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) rotate(${rot}deg) scale(.55)`,opacity:1}],
+    {duration:620+Math.random()*120,easing:'cubic-bezier(.45,0,.35,1)',fill:'forwards'});
+  a.onfinish=()=>{d.remove();if(my_tok!==tok)return;busy--;got++;setProg(got/snakes.length);if(!snakes.some(x=>x.alive)&&!busy)setTimeout(win,180);
+    tone(880+got*12,.07,'triangle',.12);const b=$('scene').parentNode;b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')};
 }
 function scene(anim){
   const b=B[S.bi],t=tod();let h=`<image href="iso/pan_${t}.webp" x="0" y="0" width="1280" height="720" preserveAspectRatio="xMidYMid slice"/>`;
-  if(S.step===0)h+=`<g><rect x="520" y="560" width="240" height="56" rx="28" fill="rgba(42,36,51,.6)"/><text x="640" y="597" text-anchor="middle" font-size="28" font-weight="800" fill="#F3EEE6">Arsa hazır</text></g>`;
-  else h+=bImg(S.bi,Math.min(S.img,IMGS[S.bi].n),S.step/total(b),(S.step-1)/total(b),anim);
+  h+=bImg(S.bi,Math.min(S.img,IMGS[S.bi].n),(S.step+prog)/total(b),(S.step-1)/total(b),anim&&S.step>0&&!prog);
+  if(S.step===0&&!prog)h+=`<g id="arsaL"><rect x="520" y="560" width="240" height="56" rx="28" fill="rgba(42,36,51,.6)"/><text x="640" y="597" text-anchor="middle" font-size="28" font-weight="800" fill="#F3EEE6">Arsa hazır</text></g>`;
   $('scene').innerHTML=h;
   $('tod').innerHTML=$('tod2').innerHTML=TODS.map(([k,l])=>`<button type="button" data-t="${k}" aria-pressed="${S.tod===k}">${l}</button>`).join('');
 }
@@ -604,11 +646,13 @@ $('musB').onclick=e=>{const b=e.target.closest('button[data-m]');if(!b)return;co
 sndUI();
 /* art arda doğru dokunuşlarda övgü yazısı */
 const PRAISE={3:'İyi!',5:'Harika!',8:'Muhteşem!',12:'İnanılmaz!',16:'Efsane!'};
-function praise(c){const w=PRAISE[c]||(c>16&&c%5===0?'Durdurulamaz!':null);if(!w)return;
+function praise(c){const w=PRAISE[c]||(c>16&&c%10===0?'Durdurulamaz!':null);if(!w)return;
   document.querySelectorAll('.praise').forEach(x=>x.remove());const el=document.createElement('div');el.className='praise';el.textContent=w;$('board').parentElement.appendChild(el);
   try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}setTimeout(()=>el.remove(),1100)}
 let adRevive=false;
-function start(){adRevive=false;tutN=0;hearts=3;combo=0;busy=0;freeHint=true;gen();renderBoard();hud();scene(false);tutPoint()}
+/* sahnenin boyu değişince (döndürme, yakınlaştırma) bina yeniden sığdırılır */
+let scW=0,scH=0;try{new ResizeObserver(es=>{const r=es[0].contentRect;if(Math.abs(r.width-scW)+Math.abs(r.height-scH)>4&&!$('vGame').hidden){scW=r.width;scH=r.height;scene(false)}}).observe($('scene'))}catch(e){}
+function start(){tok++;prog=0;got=0;adRevive=false;tutN=0;hearts=3;combo=0;busy=0;freeHint=true;gen();renderBoard();hud();scene(false);tutPoint()}
 
 /* ---------- ödüller ---------- */
 function freeFor(i){const m=mapOf(i);if(!m)return S.P.filter(p=>p.z===IMGS[i].k&&p.o&&!p.b).length;
@@ -628,10 +672,10 @@ function win(){
   qAdd('w');if(stars===3)qAdd('s3');
   S.streak++;S.wins++;const hitStreak=S.streak%5===0;
   if(hitStreak)lines.push(['Seri bonusu · 5 bölüm üst üste',5]);
-  S.step++;S.lvl++;const done=S.step>=total(b);let msg='Evine eklendi: '+stepName(b,S.step);
+  tok++;prog=0;got=0;S.step++;S.lvl++;const done=S.step>=total(b);let msg='Evine eklendi: '+stepName(b,S.step);
   if(done){lines.push([b.name+' tamamlandı',5]);S.inv.push({bi:S.bi,img:Math.min(S.img,IMGS[S.bi].n)});S.needPick=true;
     msg=mapOf(S.bi)?`${b.name} depona eklendi. Şehrim'de ${EPS[mapOf(S.bi)].n} haritasında ${B[S.bi].big?'büyük ':''}boş bir arsaya yerleştir.`:`${b.name} depona eklendi. Şehrim'de ${ZONES[S.bi].name} bölgesindeki boş bir arsaya yerleştir.`}
-  const gain=lines.reduce((a,l)=>a+l[1],0);S.coins+=gain;save();scene(true);hud();top('pCoins');
+  const gain=lines.reduce((a,l)=>a+l[1],0);S.coins+=gain;save();scene(false);hud();top('pCoins');
   const filled=hitStreak?5:S.streak%5;
   const html=`<h2>${done?b.name+' tamamlandı!':'Bölüm tamam!'}</h2><div class="stars">${[1,2,3].map(i=>IC.star(i<=stars)).join('')}</div>
     <div class="lines">${lines.map(l=>`<div><span>${l[0]}</span><b>+${l[1]}</b></div>`).join('')}</div>
@@ -714,6 +758,12 @@ pinch($('board'),()=>zoom,setZoom);
 /* ---------- şehir haritası ---------- */
 let flash=-1,mzoom=1.6,cm=0;
 const TINT={sabah:'',aksam:'<rect width="1344" height="756" fill="#FF9A5A" opacity=".22" style="mix-blend-mode:multiply"/><rect width="1344" height="756" fill="#FFD9A0" opacity=".12"/>',gece:'<rect width="1344" height="756" fill="#1E2A6E" opacity=".55" style="mix-blend-mode:multiply"/>'};
+/* yapı boyu her arsanın ölçüsünden değil, harita (ve bölge) başına sabit ölçüden: aynı tür yapılar aynı boyda */
+const med=a=>{a=a.slice().sort((x,y)=>x-y);return a.length?a[a.length>>1]:80};
+/* haritanın çizim ölçeğine göre düzeltme: Göl Kıyısı ve Dağ Köyü arsaları resimde daha geniş çizilmiş */
+const MSC={1:1,2:1.6,3:1.3,4:1,5:1};
+const RW={};function refW(m,big){const k=m+'_'+big;if(!(k in RW)){const L=MP[m].filter(q=>!!q[4]===!!big);RW[k]=med((L.length?L:MP[m]).map(q=>q[2]))*(MSC[m]||1)}return RW[k]}
+const RZ={};function refZ(z){if(!(z in RZ))RZ[z]=med(PLOTS.filter(q=>q[4]===z).map(q=>q[2]));return RZ[z]}
 function city(){
   $('cname').value=S.cname||'';
   let nb=0,pop=0,open=0;
@@ -729,7 +779,7 @@ function city(){
   for(const i of order){
     const[x,y,w,h,z]=PLOTS[i],p=S.P[i],zn=ZONES[ZI[z]],f=flash===i?' pop':'';
     if(inExp(0,x)&&!p.b&&!p.o)continue;
-    if(p.b){const T=IMGS[ZI[z]],ar=T.ar[p.b-1],iw=w*T.f*1.12,ih=iw/ar,by=y+h*.62;
+    if(p.b){const T=IMGS[ZI[z]],ar=T.ar[p.b-1],iw=refZ(z)*T.f*1.12,ih=iw/ar,by=y+h*.62;
       top+=`<g class="parcel${f}" data-i="${i}" role="button" aria-label="${zn.name} bina"><image href="iso/${T.k}${p.b}.webp" x="${x-iw/2}" y="${by-ih}" width="${iw}" height="${ih}"/></g>`;
       if(t==='gece')lights+=`<ellipse cx="${x}" cy="${by-ih*.45}" rx="${iw*.32}" ry="${ih*.3}" fill="#FFC86A" opacity=".33" filter="url(#glow)"/>`;
     }else if(p.o){const ok=S.inv.some(q=>IMGS[q.bi].k===z),c=ok?'#7C9A7E':'#D6A85C';base+=`<g class="parcel${f}" data-i="${i}" role="button" aria-label="${zn.name} boş arsa"><rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" fill="transparent"/><ellipse class="pulse" cx="${x}" cy="${y}" rx="${w*.5}" ry="${h*.55}" fill="${ok?'rgba(94,154,106,.25)':'none'}" stroke="${ok?'#DFF5D0':'#FFF6DC'}" stroke-width="${ok?6:4}" stroke-dasharray="10 8"/><circle cx="${x}" cy="${y}" r="${ok?19:15}" fill="${c}"/><path d="M${x-7} ${y}h14M${x} ${y-7}v14" stroke="#2D2A26" stroke-width="3.5" stroke-linecap="round"/></g>`}
@@ -781,7 +831,7 @@ function mapN(m){
   const order=PL.map((q,i)=>i).sort((a,b)=>PL[a][1]-PL[b][1]);let base='',top='',lights='';
   for(const i of order){const[x,y,w,h,big]=PL[i],p=st[i],f=flash===i?' pop':'';
     if(inExp(m,x)&&!p.b&&!p.o)continue;
-    if(p.b){const T=IMGS[p.b.bi],ar=T.ar[p.b.img-1];let iw=w*T.f*1.12,ih=iw/ar;if(ih>w*1.9){ih=w*1.9;iw=ih*ar}const by=y+h*.62;
+    if(p.b){const T=IMGS[p.b.bi],ar=T.ar[p.b.img-1];const rw=B[p.b.bi].big?refW(m,1):refW(m,0)*(big?1.35:1);let iw=rw*T.f*1.12,ih=iw/ar;if(ih>rw*1.9){ih=rw*1.9;iw=ih*ar}const by=y+h*.62;
       top+=`<g class="parcel${f}" data-i="${i}" role="button" aria-label="${B[p.b.bi].name}"><image href="iso/${T.k}${p.b.img}.webp" x="${x-iw/2}" y="${by-ih}" width="${iw}" height="${ih}"/></g>`;
       if(t==='gece')lights+=`<ellipse cx="${x}" cy="${by-ih*.45}" rx="${iw*.32}" ry="${ih*.3}" fill="#FFC86A" opacity=".33" filter="url(#glow)"/>`}
     else if(p.o){const ok=S.inv.some(q=>mapOf(q.bi)===m&&(!B[q.bi].big||big)),c=ok?'#7C9A7E':'#D6A85C';
