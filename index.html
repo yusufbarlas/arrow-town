@@ -200,7 +200,8 @@ function fresh(){const s={lvl:1,map:0,bi:0,step:0,img:1+rnd(8),coins:20,gems:5,u
 let S=fresh();
 try{const s=JSON.parse(localStorage.getItem(SK));if(s&&s.M)S=s}catch(e){}
 S.gems=S.gems??5;S.un=S.un||1;S.it=S.it||Date.now();
-const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
+let PV=null;/* önizleme açıkken kayıt yapılmaz, gerçek şehir bellekte saklanır */
+const save=()=>{if(PV)return;try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
 
 /* ---------- arayüz yardımcıları ---------- */
 function coinsUI(b){$('coins').innerHTML=IC.coin+'<span>'+S.coins+'</span>';if(b){const e=$('coins');e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}}
@@ -695,6 +696,12 @@ function shop(){
     if(b.dataset.a){$('ov').hidden=true;rewardAd(()=>{S.coins+=2;save();coinsUI(true);toast('+2 kredi');shop()});return}
     if(b.dataset.n){S.noAds=true;save();shop()}};
 }
+/* önizleme: bütün haritaları tam kapasite doldurur; gerçek şehir bellekte durur, kapatınca aynen geri gelir */
+function previewOn(){PV=JSON.stringify(S);S.un=6;S.X={0:1,1:1,2:1,3:1,4:1,5:1};S.O={};
+  for(let m=0;m<6;m++){const P=plots(m),st=[],sq=seqOf(m),nb=sq.filter(i=>!B[i].big),bg=sq.filter(i=>B[i].big);
+    P.forEach((p,i)=>{const bi=m===0?p.z:(p.big&&bg.length?bg[i%bg.length]:nb[i%nb.length]);st[i]={bi,img:1+((i+m)%IMGS[bi].n)}});
+    S.M[m]=st;S.O[m]=P.map(()=>true)}}
+function previewOff(){if(!PV)return;S=JSON.parse(PV);PV=null;save()}
 /* şehrim: 6 harita sekmesi; kilitli haritalar önizlenir; arsa ve genişleme burada da açılır; gelir burada toplanır */
 function browse(m){
   openCity(m,'browse');
@@ -708,10 +715,11 @@ function browse(m){
   const v=income();
   $('cfoot').innerHTML=`<div class="cstat"><div><b>${totalPop()}</b>toplam nüfus</div><div><b>${incRate().toFixed(1)}/sa</b>şehir geliri</div></div>
     <button class="btn ad" id="incB" type="button" ${v<1?'disabled':''}>Şehir gelirini topla · +${v} kredi</button>
-    ${u&&m!==S.map?`<button class="btn sec" id="hereB" type="button">Bu haritada inşa et</button>`:''}<button class="btn" id="backG" type="button">Oyuna dön</button>`;
+    ${u&&m!==S.map?`<button class="btn sec" id="hereB" type="button">Bu haritada inşa et</button>`:''}<button class="btn sec" id="pvB" type="button">${PV?'↩ Gerçek şehrime dön':'👁 Önizleme: tüm haritaları doldur'}</button><button class="btn" id="backG" type="button">Oyuna dön</button>`;
   $('incB').onclick=()=>{const v=income();if(v<1)return;S.coins+=v;S.it=Date.now();save();coinsUI(true);tone(880,.18,'triangle',.25);toast('+'+v+' kredi şehir geliri');dots();browse(m)};
   if($('hereB'))$('hereB').onclick=()=>{S.map=m;save();closeCity();picker(true)};
-  $('backG').onclick=closeCity;
+  $('pvB').onclick=()=>{if(PV)previewOff();else previewOn();browse(PV?m:S.map<6?m:m)};
+  $('backG').onclick=()=>{previewOff();closeCity()};
 }
 /* ---------- açılış: doğrudan 1. bölüm ---------- */
 start();
