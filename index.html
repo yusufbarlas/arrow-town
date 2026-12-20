@@ -193,17 +193,20 @@ const MIMG=['map','map2','map3','map4','map5','map6'];
 const TIERS=['Kolay','Orta','Zor','Çok zor','Uzman'],REWARD=[2,3,4,5,6];
 const PATTERN=[0,1,1,2,1,2,3,2,3,4];
 const tierOf=l=>l<=2?0:l===3?1:PATTERN[(l-4)%PATTERN.length];
-/* zorluk ayarları: her kademe kendi tahta boyu, ok uzunluğu, doluluk, başta serbest ok hedefi ve derinlik tercihiyle */
+/* zorluk: tahta oyuncu ilerledikçe büyür (girişte örnek oyunların yarısı kadar kalabalık, ~20. seviyeden sonra onlar kadar),
+   kademe de üstüne ekler: Kolay küçültür, Uzman en büyük ve en sıkı tahtayı verir. Tahta neredeyse tamamen oklarla dolu. */
 const TCFG=[
-  {n:9, len:[3,5],fill:.86,free:3,dw:-4},  /* Kolay: az ok, başta 3 serbest ok, kısa zincir */
-  {n:10,len:[3,6],fill:.90,free:2,dw:0},   /* Orta */
-  {n:11,len:[3,7],fill:.93,free:2,dw:10},  /* Zor */
-  {n:12,len:[3,8],fill:.95,free:1,dw:16},  /* Çok zor */
-  {n:13,len:[4,9],fill:.96,free:1,dw:22}]; /* Uzman: başta tek serbest ok, en uzun zincir */
+  {dn:-2,free:4,dw:-4,lk:.38}, /* Kolay */
+  {dn:0, free:3,dw:0, lk:.42}, /* Orta */
+  {dn:1, free:2,dw:10,lk:.46}, /* Zor */
+  {dn:2, free:2,dw:16,lk:.5},  /* Çok zor */
+  {dn:3, free:1,dw:22,lk:.54}];/* Uzman */
 /* ilk 3 seviye öğretici: küçük tahtadan yavaş yavaş büyür */
-const INTRO=[null,{n:6,len:[3,4],fill:.8,free:2,dw:-4},{n:7,len:[3,4],fill:.82,free:2,dw:-4},{n:8,len:[3,5],fill:.85,free:2,dw:0}];
-/* her 20 seviyede tahta 1 büyür, telefonda rahat dokunulsun diye en fazla 14 */
-const cfgOf=l=>{if(l<=3)return INTRO[l];const c=TCFG[tierOf(l)];return{...c,n:Math.min(c.n+Math.floor((l-4)/20),14)}};
+const INTRO=[null,{n:6,len:[3,4],fill:.8,free:2,dw:-4},{n:8,len:[3,5],fill:.9,free:2,dw:-4},{n:10,len:[3,6],fill:.95,free:3,dw:0}];
+/* temel tahta: 4. seviyede 16, her 5 seviyede +2, 25. seviye civarında 24'te sabitlenir; kademe eki ile en fazla 28 */
+const baseN=l=>Math.min(16+2*Math.floor((l-4)/5),24);
+const cfgOf=l=>{if(l<=3)return INTRO[l];const c=TCFG[tierOf(l)],n=Math.min(baseN(l)+c.dn,28);
+  return{n,len:[3,Math.max(5,Math.round(n*c.lk))],fill:.99,free:c.free,dw:c.dw}};
 const sizeOf=l=>cfgOf(l).n;
 
 /* ---------- kayıt ---------- */
@@ -314,7 +317,7 @@ function build(n,mn,mx,fill){
 const rev=s=>{const c=s.cells.slice().reverse();return{cells:c,d:dirOf(c[c.length-2],c[c.length-1])}};
 function tighten(sn,n,target){
   let r=solve(sn,n);if(!r.ok)return r;
-  for(let pass=0;pass<6&&r.free0>target;pass++){
+  for(let pass=0;pass<(n>=20?8:6)&&r.free0>target;pass++){
     const own=new Int32Array(n*n).fill(-1);sn.forEach((s,id)=>s.cells.forEach(c=>own[c[1]*n+c[0]]=id));
     const clear=s=>{const h=s.cells[s.cells.length-1],[dx,dy]=D[s.d];let x=h[0]+dx,y=h[1]+dy;while(x>=0&&y>=0&&x<n&&y<n){if(own[y*n+x]>=0)return false;x+=dx;y+=dy}return true};
     for(const id of shuf([...sn.keys()])){if(r.free0<=target)break;if(!clear(sn[id]))continue;
@@ -327,14 +330,14 @@ function gen(){
   const c=cfgOf(S.lvl);N=c.n;
   let best=null,bs=-1e9;
   /* zor kademelerde daha çok aday denenir, en derin zincirli olan seçilir; kolayda en sığ olan */
-  const tries=c.dw>=10?70:30;
+  const tries=N>=20?(c.dw>=10?10:5):(c.dw>=10?30:15);
   for(let k=0;k<tries;k++){
     const r=build(N,c.len[0],c.len[1],c.fill);if(!r)continue;
     const q=tighten(r.sn,N,c.free);if(!q.ok)continue;
     const short=r.sn.filter(s=>s.cells.length<=2).length/r.sn.length;
     const sc=-Math.abs(q.free0-c.free)*60+q.depth*c.dw-short*100;
     if(sc>bs){bs=sc;best={sn:r.sn,free0:q.free0,depth:q.depth}}
-    if(best&&best.free0===c.free&&k>=(c.dw>=10?20:5))break;
+    if(best&&best.free0<=c.free&&k>=(c.dw>=10?6:3))break;
   }
   while(!best){const r=build(N,c.len[0],c.len[1],c.fill);if(r)best=r}
   occ=new Map();
