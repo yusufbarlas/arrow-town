@@ -84,6 +84,7 @@ h2,.lvl,.combo,.big{font-family:"Baloo 2",Nunito,sans-serif}
 .btn.sec{background:var(--dot);box-shadow:0 5px 0 #121a33;font-size:18px}
 .btn:disabled{opacity:.55}
 .mrow{display:flex;justify-content:space-between;align-items:center;background:var(--dot);border-radius:16px;padding:12px 14px;margin-bottom:8px;font-weight:800}
+.lsel{display:flex;gap:6px}.lsel .tg{min-width:0;padding:0 12px}
 .tg{min-width:84px;height:36px;border-radius:999px;background:#3A466E;font-weight:900}.tg[aria-pressed=true]{background:var(--ok);color:#06302C}
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 12px}
 .mi{position:relative;height:84px;border-radius:18px;background:var(--dot);display:grid;place-items:center;align-content:center;gap:2px;font-weight:900;font-size:15px;box-shadow:0 4px 0 #121a33}
@@ -191,6 +192,13 @@ const mapOf=i=>B[i].map||0;
 const MAPS=['Sahil Kasabası','Merkez Çarşı','Göl Kıyısı','Dağ Köyü','Büyük Liman','Gökdelen Vadisi'];
 const MIMG=['map','map2','map3','map4','map5','map6'];
 const TIERS=['Kolay','Orta','Zor','Çok zor','Uzman'],REWARD=[2,3,4,5,6];
+/* dil: metinler Türkçe yazılır; İngilizce karşılığı TX sözlüğündedir. Varsayılan dil İngilizce (kayıtta S.lang) */
+const TX={"Sahil Kasabası":"Seaside Town","Merkez Çarşı":"Central Market","Göl Kıyısı":"Lakeside","Dağ Köyü":"Mountain Village","Büyük Liman":"Grand Harbor","Gökdelen Vadisi":"Skyscraper Valley","Kolay":"Easy","Orta":"Medium","Zor":"Hard","Çok zor":"Very hard","Uzman":"Expert","Villa":"Villa","Apartman":"Apartment","Rezidans":"Residence","AVM":"Mall","Balık hali":"Fish Market","Balık restoranı":"Fish Restaurant","Büyük AVM":"Mega Mall","Dağ evi":"Mountain House","Dağ oteli":"Mountain Hotel","Dondurmacı":"Ice Cream Shop","Futbol sahası":"Football Pitch","Gökdelen":"Skyscraper","Göl evi":"Lake House","Kafe":"Café","Kebapçı":"Kebab Shop","Konteyner deposu":"Container Depot","Liman oteli":"Harbor Hotel","Lunapark":"Amusement Park","Ofis plazası":"Office Plaza","Okul":"School","Pizzacı":"Pizzeria","Stadyum":"Stadium","Suşici":"Sushi Bar","Tatlıcı":"Dessert Shop","Taş ev":"Stone House","Teleferik":"Cable Car","Yüzme havuzu":"Swimming Pool","İskele kafe":"Pier Café","Villa Mahallesi":"Villa District","Apartman Sokağı":"Apartment Street","Rezidans Tepesi":"Residence Hill","Bölüm {n}":"Level {n}","ücretsiz":"free","Bina seç":"Choose building","İpucu":"Hint","Yeniden":"Restart","Can":"Lives","Menü":"Menu","İnşa edilen bina":"Building under construction","Ok tahtası":"Arrow board","📦 {b} yerleştirilmeyi bekliyor · Yerleştir":"📦 {b} is waiting to be placed · Place","Arsa hazır":"Plot ready","{b} tamamlandı!":"{b} complete!","Şehre yerleştir":"Place in city","Harika!":"Great!","Devam":"Continue","▶  Reklam izle · +{n} daha":"▶  Watch ad · +{n} more","Kredin ikiye katlandı":"Credits doubled","▶  Reklam izle, devam et":"▶  Watch ad to continue","Canların yenilendi":"Lives refilled","30 kredi ile devam":"Continue for 30 credits","Baştan dene":"Try again","Düğüm sıkıştı!":"All tangled up!","Canların bitti. Devam edersen tahta olduğu gibi kalır.":"Out of lives. If you continue, the board stays as it is.","Ödüllü reklam":"Rewarded ad","Burada kısa bir reklam oynar.":"A short ad plays here.","Demo · 3 saniye":"Demo · 3 seconds","Reklam":"Ad","Bölüm arası reklam":"Between-level ad","Kapat ✕":"Close ✕","15 kredi gerekiyor":"15 credits needed","Oka dokun: önü boşsa kayıp çıkar":"Tap an arrow: if its path is clear, it slides out","Süper! Her ok binana malzeme taşır":"Great! Every arrow brings materials to your building","{a} yapı · {b} nüfus":"{a} buildings · {b} population","Kredi yetmiyor":"Not enough credits","Bu arsa {p} kredi, sende {c} var. Bölüm oynayarak, görevlerden ya da şehir gelirinden kredi toplayabilirsin.":"This plot costs {p} credits and you have {c}. Earn credits by playing levels, from quests or from city income.","Tamam":"OK","Arsa aç":"Unlock plot","{z} bölgesinde yeni bir arsa açılır.":"A new plot opens in {z}.","Aç":"Unlock","Yeni arsa açıldı!":"New plot unlocked!","Vazgeç":"Cancel","Genişleme bölgesi {p} kredi, sende {c} var.":"The expansion area costs {p} credits and you have {c}.","Genişleme bölgesi":"Expansion area","🪙 {p} · Aç":"🪙 {p} · Unlock","Bulutlar kalkar, altındaki arsalar satın alınabilir hâle gelir.":"The clouds lift and the plots beneath can be bought.","Yeni bölge açıldı!":"New area unlocked!","Arsaya dokun, {b} yerine insin":"Tap a plot to place the {b}","{b} için boş arsa kalmadı.":"No free plot left for {b}.","Fiyatlı bir arsaya dokunup aç":"Tap a priced plot to unlock it","Genişleme bölgesini aç":"Unlock the expansion area","Sonra yerleştir":"Place later","🎉 Yeni harita açıldı: {m}! Yeni yapılar seni bekliyor":"🎉 New map unlocked: {m}! New buildings await","Sonraki: {b} →":"Next: {b} →","Başka bina seç":"Choose another building","Sıradaki binayı seç":"Choose the next building","{a} bölüm · {b} nüfus":"{a} levels · {b} population"," · büyük arsa":" · large plot","{f} boş arsa":"{f} free plots","Boş arsa yok":"No free plots","Şu an":"Current","Seç":"Select","Ne inşa edelim?":"What shall we build?"," · Değiştirirsen bu binadaki ilerleme sıfırlanır":" · Switching resets progress on this building","Öneriyle devam":"Continue with suggestion","Kapat":"Close","Kilitli · {x}":"Locked · {x}","{loc} {n} yapı tamamla ({b}/{n})":"Complete {n} buildings in {map} ({b}/{n})","{loc} {n} yapı ({b}/{n})":"{n} buildings in {map} ({b}/{n})","toplam nüfus":"total population","/sa":"/h","şehir geliri":"city income","Şehir gelirini topla · +{n} kredi":"Collect city income · +{n} credits","Bu haritada inşa et":"Build on this map","↩ Gerçek şehrime dön":"↩ Back to my real city","👁 Önizleme: tüm haritaları doldur":"👁 Preview: fill all maps","+{n} kredi şehir geliri":"+{n} credits from city income","Şehrim":"My city","Görevler":"Quests","Katalog":"Catalog","Sıralama":"Ranking","Mağaza":"Shop","Ayarlar":"Settings","Oyuna dön":"Back to game","Açık":"On","Kapalı":"Off","Ses efektleri":"Sound effects","Müzik":"Music","Dil":"Language","Baştan başla":"Start over","Baştan başla?":"Start over?","Bütün ilerleme ve şehrin sıfırlanır.":"All progress and your city will be reset.","Sıfırla":"Reset","Arrow Town · test sürümü · vidosGame":"Arrow Town · test build · vidosGame","3 bölüm bitir":"Finish 3 levels","2 bölümü üç yıldızla bitir":"Finish 2 levels with three stars","Şehrine 1 yapı yerleştir":"Place 1 building in your city","Görev tamam: {q}":"Quest complete: {q}","{d}/{n} · +{r} kredi":"{d}/{n} · +{r} credits","Alındı":"Claimed","Topla":"Claim","Günlük görevler":"Daily quests","Her gün yenilenir. Hepsi bitince +2 elmas.":"Refreshes every day. Finish them all for +2 gems.","Hepsi tamam!":"All done!","Bonus: +2 elmas":"Bonus: +2 gems","+2 elmas":"+2 gems","Yapı kataloğu":"Building catalog","Sen":"You","Şehirler nüfusa göre. Sen <b>{r}.</b> sıradasın.":"Cities by population. You are <b>#{r}</b>.","Demo: diğer şehirler örnek.":"Demo: other cities are samples.","💎 {n} elmas":"💎 {n} gems","{n} elmas":"{n} gems","{p} · demo, ödeme alınmaz":"{p} · demo, no payment","Al":"Buy","10 elmas → 20 kredi":"10 gems → 20 credits","Elmasını krediye çevir":"Convert gems to credits","Çevir":"Convert","Reklam izle":"Watch ad","+2 kredi":"+2 credits","İzle":"Watch","Reklamları kaldır":"Remove ads","₺89,99 · demo":"$4.99 · demo","₺29,99":"$1.99","₺79,99":"$4.99","₺199,99":"$9.99"};
+const lang=()=>(typeof S!=='undefined'&&S.lang)||'en';
+const tx=(k,o)=>{let r=lang()==='tr'?k:(TX[k]??k);if(o)for(const q in o)r=r.split('{'+q+'}').join(o[q]);return r};
+const MN=m=>tx(MAPS[m]);const BN=bi=>tx(B[bi].name);
+/* kilitli haritanın şartı: Türkçede "Sahil Kasabası'nda 6 yapı", İngilizcede "6 buildings in Seaside Town" */
+const needTx=(k,m,b)=>tx(k,{loc:LOC[m-1],map:MN(m-1),n:NEED,b});
 const PATTERN=[0,1,1,2,1,2,3,2,3,4];
 const tierOf=l=>l<=2?0:l===3?1:PATTERN[(l-4)%PATTERN.length];
 /* zorluk: tahta oyuncu ilerledikçe büyür (girişte örnek oyunların yarısı kadar kalabalık, ~20. seviyeden sonra onlar kadar),
@@ -366,7 +374,7 @@ function mk(tag,a,par){const e=document.createElementNS(NS,tag);for(const k in a
 let svgB=null;
 function renderBoard(){
   const box=$('board');box.innerHTML='';
-  const pad=30,svg=mk('svg',{viewBox:`${-pad} ${-pad} ${N*100+pad*2} ${N*100+pad*2}`,'aria-label':'Ok tahtası'});
+  const pad=30,svg=mk('svg',{viewBox:`${-pad} ${-pad} ${N*100+pad*2} ${N*100+pad*2}`,'aria-label':tx('Ok tahtası')});
   mk('rect',{x:-pad,y:-pad,width:N*100+pad*2,height:N*100+pad*2,rx:44,fill:'#141C33',stroke:'#26304F','stroke-width':4},svg);
   const dots=mk('g',{fill:'#2C3760'},svg);
   for(let y=0;y<N;y++)for(let x=0;x<N;x++)mk('circle',{cx:x*100+50,cy:y*100+50,r:7},dots);
@@ -431,10 +439,10 @@ function comboUI(){const c=$('combo');if(combo>=2){c.textContent='×'+combo;c.cl
 function heartsUI(l){const h=$('hearts');h.innerHTML=[0,1,2].map(i=>IC.heart(i<hearts)).join('');if(l){h.classList.remove('lose');void h.offsetWidth;h.classList.add('lose')}}
 function hud(){
   const b=B[S.bi],t=tierOf(S.lvl);
-  $('lvl').innerHTML=`Bölüm ${S.lvl}<small>${TIERS[t]}</small>`;
-  $('bname').textContent=b.name;$('bstep').textContent=S.step+'/'+total(b);$('bbar').style.width=(S.step/total(b)*100)+'%';
-  $('hintC').textContent=freeHint?'ücretsiz':'15';heartsUI();coinsUI();
-  const pb=$('pendB');pb.hidden=!S.pend;if(S.pend)pb.textContent=`📦 ${B[S.pend.bi].name} yerleştirilmeyi bekliyor · Yerleştir`;
+  $('lvl').innerHTML=`${tx('Bölüm {n}',{n:S.lvl})}<small>${tx(TIERS[t])}</small>`;
+  $('bname').textContent=tx(b.name);$('bstep').textContent=S.step+'/'+total(b);$('bbar').style.width=(S.step/total(b)*100)+'%';
+  $('hintC').textContent=freeHint?tx('ücretsiz'):'15';heartsUI();coinsUI();
+  const pb=$('pendB');pb.hidden=!S.pend;if(S.pend)pb.textContent=tx('📦 {b} yerleştirilmeyi bekliyor · Yerleştir',{b:BN(S.pend.bi)});
 }
 
 /* ---------- bina sahnesi ---------- */
@@ -453,7 +461,7 @@ function clipAt(fr){if(!BIM)return;const c=document.querySelector('#'+BIM.id+' p
 function scene(){
   const b=B[S.bi];let h=`<image href="iso/pan_sabah.webp" x="0" y="0" width="1280" height="720" preserveAspectRatio="xMidYMid slice"/>`;
   h+=bImg(S.bi,Math.min(S.img,IMGS[S.bi].n),(S.step+prog)/total(b));
-  if(S.step===0&&!prog)h+=`<g id="arsaL"><rect x="520" y="566" width="240" height="56" rx="28" fill="rgba(10,14,30,.7)"/><text x="640" y="603" text-anchor="middle" font-size="28" font-weight="800" fill="#FFC93C" font-family="Nunito">Arsa hazır</text></g>`;
+  if(S.step===0&&!prog)h+=`<g id="arsaL"><rect x="520" y="566" width="240" height="56" rx="28" fill="rgba(10,14,30,.7)"/><text x="640" y="603" text-anchor="middle" font-size="28" font-weight="800" fill="#FFC93C" font-family="Nunito">${tx('Arsa hazır')}</text></g>`;
   $('scene').innerHTML=h;
 }
 /* malzeme çarpınca bina yaylanarak yükselir ve parlar */
@@ -505,26 +513,26 @@ function win(){
   S.coins+=gain;if(!S.tut)S.tut=1;qAdd('w');if(stars===3)qAdd('s3');save();scene();hud();coinsUI(true);
   const st=`<div class="stars">${[1,2,3].map(i=>IC.star(i<=stars)).join('')}</div>`,gn=`<div class="gain">${IC.coin}+${gain}</div>`;
   setTimeout(()=>{
-    if(done)modal(`<h2>${b.name} tamamlandı!</h2><img class="bimg" src="iso/${IMGS[S.pend.bi].k}${S.pend.img}.webp" alt="">${gn}`,[{t:'Şehre yerleştir',fn:place}]);
-    else modal(`<h2>Harika!</h2>${st}${gn}`,[{t:'Devam',fn:next},{t:`▶  Reklam izle · +${gain} daha`,cls:'ad',keep:1,fn:el=>{el.disabled=true;rewardAd(()=>{S.coins+=gain;save();coinsUI(true);el.textContent='Kredin ikiye katlandı'})}}]);
+    if(done)modal(`<h2>${tx('{b} tamamlandı!',{b:tx(b.name)})}</h2><img class="bimg" src="iso/${IMGS[S.pend.bi].k}${S.pend.img}.webp" alt="">${gn}`,[{t:tx('Şehre yerleştir'),fn:place}]);
+    else modal(`<h2>${tx('Harika!')}</h2>${st}${gn}`,[{t:tx('Devam'),fn:next},{t:tx('▶  Reklam izle · +{n} daha',{n:gain}),cls:'ad',keep:1,fn:el=>{el.disabled=true;rewardAd(()=>{S.coins+=gain;save();coinsUI(true);el.textContent=tx('Kredin ikiye katlandı')})}}]);
   },420);
 }
 /* zorunlu reklam: 3. bölümden sonra, her 3 bölümde bir, sadece bölüm geçişinde */
 function next(){if(S.lvl>3&&S.lvl-S.adAt>=3&&!S.pend){S.adAt=S.lvl;save();interAd(start)}else start()}
 function lose(){
   const btns=[];
-  if(!adRevive)btns.push({t:'▶  Reklam izle, devam et',cls:'ad',fn:()=>{adRevive=true;rewardAd(()=>{hearts=3;heartsUI();toast('Canların yenilendi')})}});
-  if(S.coins>=30)btns.push({t:'30 kredi ile devam',cls:adRevive?'':'sec',fn:()=>{S.coins-=30;save();hearts=3;heartsUI();coinsUI(true)}});
-  btns.push({t:'Baştan dene',cls:'sec',fn:start});
-  modal(`<h2>Düğüm sıkıştı!</h2><p>Canların bitti. Devam edersen tahta olduğu gibi kalır.</p>`,btns);
+  if(!adRevive)btns.push({t:tx('▶  Reklam izle, devam et'),cls:'ad',fn:()=>{adRevive=true;rewardAd(()=>{hearts=3;heartsUI();toast(tx('Canların yenilendi'))})}});
+  if(S.coins>=30)btns.push({t:tx('30 kredi ile devam'),cls:adRevive?'':'sec',fn:()=>{S.coins-=30;save();hearts=3;heartsUI();coinsUI(true)}});
+  btns.push({t:tx('Baştan dene'),cls:'sec',fn:start});
+  modal(`<h2>${tx('Düğüm sıkıştı!')}</h2><p>${tx('Canların bitti. Devam edersen tahta olduğu gibi kalır.')}</p>`,btns);
 }
-function rewardAd(cb){const o=document.createElement('div');o.className='adfull';o.innerHTML=`<div><b>Ödüllü reklam</b><p>Burada kısa bir reklam oynar.<br><small>Demo · 3 saniye</small></p><i>3</i></div>`;
+function rewardAd(cb){const o=document.createElement('div');o.className='adfull';o.innerHTML=`<div><b>${tx('Ödüllü reklam')}</b><p>${tx('Burada kısa bir reklam oynar.')}<br><small>${tx('Demo · 3 saniye')}</small></p><i>3</i></div>`;
   $('app').appendChild(o);let n=3;const iv=setInterval(()=>{n--;if(n>0){o.querySelector('i').textContent=n;return}clearInterval(iv);o.remove();tone(880,.2,'triangle',.25);cb()},1000)}
-function interAd(cb){const o=document.createElement('div');o.className='adfull';o.innerHTML=`<div><b>Reklam</b><p>Bölüm arası reklam<br><small>Demo</small></p><i>3</i><button type="button" hidden>Kapat ✕</button></div>`;
+function interAd(cb){const o=document.createElement('div');o.className='adfull';o.innerHTML=`<div><b>${tx('Reklam')}</b><p>${tx('Bölüm arası reklam')}<br><small>Demo</small></p><i>3</i><button type="button" hidden>${tx('Kapat ✕')}</button></div>`;
   $('app').appendChild(o);let n=3;const iv=setInterval(()=>{n--;const i=o.querySelector('i');if(n>0){i.textContent=n;return}clearInterval(iv);i.textContent='';const b=o.querySelector('button');b.hidden=false;b.onclick=()=>{o.remove();cb()}},1000)}
 $('hintB').onclick=()=>{
   const s=snakes.find(s=>s.alive&&!s.moving&&rayBlock(s)===null);if(!s)return;
-  if(freeHint)freeHint=false;else if(S.coins>=15){S.coins-=15;save();coinsUI(true)}else{toast('15 kredi gerekiyor');return}
+  if(freeHint)freeHint=false;else if(S.coins>=15){S.coins-=15;save();coinsUI(true)}else{toast(tx('15 kredi gerekiyor'));return}
   const g=s.el.g;g.classList.remove('hintg');void g.getBBox();g.classList.add('hintg');hud();
 };
 $('redoB').onclick=()=>{if(busy)return;start()};
@@ -539,7 +547,7 @@ function tutPoint(){
   c.innerHTML='<animate attributeName="r" values="36;66;36" dur="1.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.15;1" dur="1.1s" repeatCount="indefinite"/>';
   const hd=mk('text',{x:hx*100+66,y:hy*100+128,'font-size':84,'text-anchor':'middle'},g);hd.textContent='👆';
   mk('animateTransform',{attributeName:'transform',type:'translate',values:'0 0;-8 -16;0 0',dur:'1.1s',repeatCount:'indefinite'},hd);
-  const tip=$('tip');tip.hidden=false;tip.textContent=tutN===0?'Oka dokun: önü boşsa kayıp çıkar':'Süper! Her ok binana malzeme taşır';
+  const tip=$('tip');tip.hidden=false;tip.textContent=tutN===0?tx('Oka dokun: önü boşsa kayıp çıkar'):tx('Süper! Her ok binana malzeme taşır');
 }
 
 /* ---------- şehir ---------- */
@@ -590,24 +598,24 @@ function mapSVG(m,o){o=o||{};const P=plots(m),st=MS(m),op=OS(m),order=P.map((p,i
   if(L.length&&o.fog!==false){const pr=expPrice(m),cx=L.reduce((a,q)=>a+q.x,0)/L.length,cy=L.reduce((a,q)=>a+q.y,0)/L.length;
     const puff=p=>{const r=Math.max(p.w,p.h*1.6)*.42;return `<ellipse cx="${p.x-r*.55}" cy="${p.y+4}" rx="${r*.8}" ry="${r*.48}"/><ellipse cx="${p.x+r*.5}" cy="${p.y+2}" rx="${r*.85}" ry="${r*.5}"/><ellipse cx="${p.x}" cy="${p.y-r*.25}" rx="${r*.9}" ry="${r*.6}"/>`};
     fog=`<g class="fog" style="cursor:pointer"><g fill="#F7F9F8" opacity=".95" stroke="#DDE4E2" stroke-width="2">${L.map(puff).join('')}</g>
-      <g transform="translate(${Math.min(cx,1344-150)} ${cy})"><rect x="-138" y="-46" width="276" height="92" rx="24" fill="#0F1529" stroke="#FFC93C" stroke-width="3"/><text y="-8" text-anchor="middle" font-size="24" font-weight="900" fill="#F4F6FF" font-family="Nunito,sans-serif">Genişleme bölgesi</text><text y="26" text-anchor="middle" font-size="22" font-weight="900" fill="#FFC93C" font-family="Nunito,sans-serif">🪙 ${pr} · Aç</text></g></g>`}
+      <g transform="translate(${Math.min(cx,1344-150)} ${cy})"><rect x="-138" y="-46" width="276" height="92" rx="24" fill="#0F1529" stroke="#FFC93C" stroke-width="3"/><text y="-8" text-anchor="middle" font-size="24" font-weight="900" fill="#F4F6FF" font-family="Nunito,sans-serif">${tx('Genişleme bölgesi')}</text><text y="26" text-anchor="middle" font-size="22" font-weight="900" fill="#FFC93C" font-family="Nunito,sans-serif">${tx('🪙 {p} · Aç',{p:pr})}</text></g></g>`}
   return `<image href="iso/${MIMG[m]}.webp" width="1344" height="756"/>${base}${top}${tags}${fog}`;
 }
-function cityHead(m){const st=MS(m);let pop=0,nb=0;st.forEach(v=>{if(v){nb++;pop+=POP[v.bi]}});$('cTitle').textContent=MAPS[m];$('cSub').textContent=`${nb} yapı · ${pop} nüfus`}
+function cityHead(m){const st=MS(m);let pop=0,nb=0;st.forEach(v=>{if(v){nb++;pop+=POP[v.bi]}});$('cTitle').textContent=MN(m);$('cSub').textContent=tx('{a} yapı · {b} nüfus',{a:nb,b:pop})}
 function focusXY(x,y,smooth){const w=$('mapwrap'),k=$('map').clientWidth/1344;w.scrollTo({left:x*k-w.clientWidth/2,top:(y-60)*k-w.clientHeight/2,behavior:smooth?'smooth':'auto'})}
 function sizeMap(z){const w=$('mapwrap');const s=Math.max(w.clientWidth*z,w.clientHeight*1344/756);$('map').style.width=s+'px'}
 function openCity(m,mode){$('city').hidden=false;$('tabs').hidden=mode!=='browse';$('mapwrap').classList.toggle('browse',mode!=='place');$('mapwrap').onpointerdown=null;$('map').onclick=null;cityHead(m)}
 const closeCity=()=>{$('city').hidden=true;$('tabs').hidden=true;$('mapwrap').onpointerdown=null;$('map').onclick=null};
 /* arsa ve genişleme satın alma (Şehrim'de ve "arsa yok" durumunda ortak) */
 function buyPlot(m,i,after){const p=plots(m)[i],pr=priceOf(m,p);
-  if(S.coins<pr){modal(`<h2>Kredi yetmiyor</h2><p>Bu arsa ${pr} kredi, sende ${S.coins} var. Bölüm oynayarak, görevlerden ya da şehir gelirinden kredi toplayabilirsin.</p>`,[{t:'Tamam',cls:'sec'}]);return}
-  modal(`<h2>Arsa aç</h2><div class="gain">${IC.coin}${pr}</div><p>${m===0?['Villa Mahallesi','Apartman Sokağı','Rezidans Tepesi'][p.z]:MAPS[m]} bölgesinde yeni bir arsa açılır.</p>`,
-    [{t:'Aç',fn:()=>{S.coins-=pr;OS(m)[i]=true;save();coinsUI(true);tone(660,.15,'triangle',.25);tone(990,.2,'triangle',.2,.1);toast('Yeni arsa açıldı!');after&&after(i)}},{t:'Vazgeç',cls:'sec'}])}
+  if(S.coins<pr){modal(`<h2>${tx('Kredi yetmiyor')}</h2><p>${tx('Bu arsa {p} kredi, sende {c} var. Bölüm oynayarak, görevlerden ya da şehir gelirinden kredi toplayabilirsin.',{p:pr,c:S.coins})}</p>`,[{t:tx('Tamam'),cls:'sec'}]);return}
+  modal(`<h2>${tx('Arsa aç')}</h2><div class="gain">${IC.coin}${pr}</div><p>${tx('{z} bölgesinde yeni bir arsa açılır.',{z:m===0?tx(['Villa Mahallesi','Apartman Sokağı','Rezidans Tepesi'][p.z]):MN(m)})}</p>`,
+    [{t:tx('Aç'),fn:()=>{S.coins-=pr;OS(m)[i]=true;save();coinsUI(true);tone(660,.15,'triangle',.25);tone(990,.2,'triangle',.2,.1);toast(tx('Yeni arsa açıldı!'));after&&after(i)}},{t:tx('Vazgeç'),cls:'sec'}])}
 function buyExp(m,after){const pr=expPrice(m);
-  if(S.coins<pr){modal(`<h2>Kredi yetmiyor</h2><p>Genişleme bölgesi ${pr} kredi, sende ${S.coins} var.</p>`,[{t:'Tamam',cls:'sec'}]);return}
-  modal(`<h2>Genişleme bölgesi</h2><div class="gain">${IC.coin}${pr}</div><p>Bulutlar kalkar, altındaki arsalar satın alınabilir hâle gelir.</p>`,[{t:'Aç',fn:()=>{S.coins-=pr;S.X=S.X||{};S.X[m]=1;save();coinsUI(true);tone(660,.2,'triangle',.25);tone(880,.3,'triangle',.2,.14);
+  if(S.coins<pr){modal(`<h2>${tx('Kredi yetmiyor')}</h2><p>${tx('Genişleme bölgesi {p} kredi, sende {c} var.',{p:pr,c:S.coins})}</p>`,[{t:tx('Tamam'),cls:'sec'}]);return}
+  modal(`<h2>${tx('Genişleme bölgesi')}</h2><div class="gain">${IC.coin}${pr}</div><p>${tx('Bulutlar kalkar, altındaki arsalar satın alınabilir hâle gelir.')}</p>`,[{t:tx('Aç'),fn:()=>{S.coins-=pr;S.X=S.X||{};S.X[m]=1;save();coinsUI(true);tone(660,.2,'triangle',.25);tone(880,.3,'triangle',.2,.14);
     const f=$('map').querySelector('.fog');if(f&&!reduce){f.querySelectorAll('ellipse').forEach((e,k)=>{const dx=(k%3-1)*60+(Math.random()-.5)*40;e.style.transition='transform 1.1s cubic-bezier(.3,0,.2,1),opacity 1.1s';e.style.transformBox='fill-box';e.style.transformOrigin='center';requestAnimationFrame(()=>{e.style.transform=`translate(${dx}px,-40px) scale(1.5)`;e.style.opacity=0})});
-      f.lastElementChild.style.opacity=0;setTimeout(()=>{toast('Yeni bölge açıldı!');after&&after()},1150)}else{toast('Yeni bölge açıldı!');after&&after()}}},{t:'Vazgeç',cls:'sec'}])}
+      f.lastElementChild.style.opacity=0;setTimeout(()=>{toast(tx('Yeni bölge açıldı!'));after&&after()},1150)}else{toast(tx('Yeni bölge açıldı!'));after&&after()}}},{t:tx('Vazgeç'),cls:'sec'}])}
 /* tamamlanan binayı yerleştir: uygun boş arsa varsa kamera ona odaklanır; yoksa arsa açma ekranı */
 function place(){
   const v=S.pend;if(!v){next();return}
@@ -618,14 +626,14 @@ function place(){
   $('map').innerHTML=mapSVG(m,{fog:false})+`<g id="tgt"><ellipse class="tring" cx="${p.x}" cy="${p.y}" rx="${r}" ry="${r*.55}" fill="rgba(255,201,60,.28)" stroke="#FFC93C" stroke-width="7"/><ellipse cx="${p.x}" cy="${p.y}" rx="${r*.55}" ry="${r*.3}" fill="rgba(255,255,255,.35)"/>
     <text x="${p.x+30}" y="${p.y+70}" font-size="64" text-anchor="middle">👆<animateTransform attributeName="transform" type="translate" values="0 0;-6 -14;0 0" dur="1s" repeatCount="indefinite"/></text></g>`;
   requestAnimationFrame(()=>focusXY(p.x,p.y,false));
-  $('cfoot').innerHTML=`<div class="tip" style="margin:0">Arsaya dokun, ${B[v.bi].name.toLowerCase()} yerine insin</div>`;
+  $('cfoot').innerHTML=`<div class="tip" style="margin:0">${tx('Arsaya dokun, {b} yerine insin',{b:BN(v.bi).toLocaleLowerCase(lang())})}</div>`;
   let doneP=false;$('mapwrap').onpointerdown=e=>{if(doneP)return;doneP=true;e.preventDefault();drop(m,i,v)};
 }
 /* bu bina için boş arsa yok: haritada fiyatlı kilitli arsalar ve genişleme bölgesi gösterilir */
 function buyFor(m,bi,pend){
   openCity(m,'buy');sizeMap(1.7);
   const draw=()=>{$('map').innerHTML=mapSVG(m,{tags:true,bi,showOpen:false});const c=buyable(m,bi).length;
-    $('cfoot').innerHTML=`<div class="tip" style="margin:0">${B[bi].name} için boş arsa kalmadı. ${c?'Fiyatlı bir arsaya dokunup aç':'Genişleme bölgesini aç'}</div><button class="btn sec" id="bkB" type="button">${pend?'Sonra yerleştir':'Vazgeç'}</button>`;
+    $('cfoot').innerHTML=`<div class="tip" style="margin:0">${tx('{b} için boş arsa kalmadı.',{b:BN(bi)})} ${c?tx('Fiyatlı bir arsaya dokunup aç'):tx('Genişleme bölgesini aç')}</div><button class="btn sec" id="bkB" type="button">${pend?tx('Sonra yerleştir'):tx('Vazgeç')}</button>`;
     $('bkB').onclick=()=>{closeCity();if(!pend)picker()}};
   draw();
   const L=buyable(m,bi);if(L.length){const p=plots(m)[L[0]];requestAnimationFrame(()=>focusXY(p.x,p.y,false))}else requestAnimationFrame(()=>focusXY(1180,380,false));
@@ -644,8 +652,8 @@ function drop(m,i,v){
     qAdd('pl');let nmap=false;
     if(S.un<6&&built(S.un-1)>=NEED){S.un++;S.map=S.un-1;nmap=true}
     const nb=suggest();save();cityHead(m);dots();
-    $('cfoot').innerHTML=`${nmap?`<div class="tip" style="margin:0">🎉 Yeni harita açıldı: ${MAPS[S.map]}! Yeni yapılar seni bekliyor</div>`:''}
-      ${nb>=0?`<button class="btn" id="goNext" type="button">Sonraki: ${B[nb].name} →</button>`:''}<button class="btn sec" id="goPick" type="button">${nb>=0?'Başka bina seç':'Sıradaki binayı seç'}</button>`;
+    $('cfoot').innerHTML=`${nmap?`<div class="tip" style="margin:0">${tx('🎉 Yeni harita açıldı: {m}! Yeni yapılar seni bekliyor',{m:MN(S.map)})}</div>`:''}
+      ${nb>=0?`<button class="btn" id="goNext" type="button">${tx('Sonraki: {b} →',{b:BN(nb)})}</button>`:''}<button class="btn sec" id="goPick" type="button">${nb>=0?tx('Başka bina seç'):tx('Sıradaki binayı seç')}</button>`;
     if(nb>=0)$('goNext').onclick=()=>{closeCity();setBuilding(nb);start()};
     $('goPick').onclick=()=>{closeCity();picker(true)};
   },reduce?0:600);
@@ -653,9 +661,9 @@ function drop(m,i,v){
 /* bina seçici (sahnenin köşesindeki düğme): bulunulan haritanın yapıları, arsa durumuyla */
 function picker(fresh){
   const m=S.map,inProg=S.step>0||prog>0;
-  const row=bi=>{const f=freeCount(m,bi),cur=bi===S.bi&&!fresh;return `<div class="li${cur?' me':''}"><img src="iso/${IMGS[bi].k}1.webp" alt=""><div><b>${B[bi].name}</b><small>${total(B[bi])} bölüm · ${POP[bi]} nüfus${B[bi].big?' · büyük arsa':''}</small><small style="color:${f?'#2EC4B6':'#FF8A8E'}">${f?`${f} boş arsa`:'Boş arsa yok'}</small></div>
-    <button type="button" data-b="${bi}" ${cur?'disabled':''}>${cur?'Şu an':f?'Seç':'Arsa aç'}</button></div>`};
-  modal(`<h2>Ne inşa edelim?</h2><p>${MAPS[m]}${inProg&&!fresh?' · Değiştirirsen bu binadaki ilerleme sıfırlanır':''}</p><div class="list">${seqOf(m).map(row).join('')}</div>`,[{t:fresh?'Öneriyle devam':'Kapat',cls:'sec',fn:()=>{if(fresh){const nb=suggest();if(nb>=0)setBuilding(nb);start()}}}]);
+  const row=bi=>{const f=freeCount(m,bi),cur=bi===S.bi&&!fresh;return `<div class="li${cur?' me':''}"><img src="iso/${IMGS[bi].k}1.webp" alt=""><div><b>${BN(bi)}</b><small>${tx('{a} bölüm · {b} nüfus',{a:total(B[bi]),b:POP[bi]})}${B[bi].big?tx(' · büyük arsa'):''}</small><small style="color:${f?'#2EC4B6':'#FF8A8E'}">${f?tx('{f} boş arsa',{f}):tx('Boş arsa yok')}</small></div>
+    <button type="button" data-b="${bi}" ${cur?'disabled':''}>${cur?tx('Şu an'):f?tx('Seç'):tx('Arsa aç')}</button></div>`};
+  modal(`<h2>${tx('Ne inşa edelim?')}</h2><p>${MN(m)}${inProg&&!fresh?tx(' · Değiştirirsen bu binadaki ilerleme sıfırlanır'):''}</p><div class="list">${seqOf(m).map(row).join('')}</div>`,[{t:fresh?tx('Öneriyle devam'):tx('Kapat'),cls:'sec',fn:()=>{if(fresh){const nb=suggest();if(nb>=0)setBuilding(nb);start()}}}]);
   $('card').querySelector('.list').onclick=e=>{const b=e.target.closest('button[data-b]');if(!b||b.disabled)return;const bi=+b.dataset.b;$('ov').hidden=true;
     if(!freeCount(m,bi)){buyFor(m,bi,false);return}
     setBuilding(bi);start()};
@@ -674,7 +682,7 @@ const totalPop=()=>{let n=0;for(const m in S.M)S.M[m].forEach(v=>{if(v)n+=POP[v.
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const QUESTS=[{k:'w',t:'3 bölüm bitir',n:3,r:5},{k:'s3',t:'2 bölümü üç yıldızla bitir',n:2,r:5},{k:'pl',t:'Şehrine 1 yapı yerleştir',n:1,r:5}];
 function Q(){if(!S.q||S.q.d!==today())S.q={d:today(),w:0,s3:0,pl:0,c:[],all:0};return S.q}
-function qAdd(k){const q=Q();q[k]++;const x=QUESTS.find(z=>z.k===k);if(x&&q[k]===x.n)setTimeout(()=>toast('Görev tamam: '+x.t),900);dots()}
+function qAdd(k){const q=Q();q[k]++;const x=QUESTS.find(z=>z.k===k);if(x&&q[k]===x.n)setTimeout(()=>toast(tx('Görev tamam: {q}',{q:tx(x.t)})),900);dots()}
 const qReady=()=>{const q=Q();return QUESTS.some(x=>q[x.k]>=x.n&&!q.c.includes(x.k))};
 const incRate=()=>totalPop()/40;
 const income=()=>Math.floor(incRate()*Math.min((Date.now()-S.it)/36e5,8));
@@ -682,7 +690,7 @@ function dots(){$('mdot').hidden=!(qReady()||income()>=5)}
 setInterval(dots,30000);
 function mi(ic,t,id,dot){return `<button type="button" class="mi" id="${id}"><span>${ic}</span>${t}${dot?'<b></b>':''}</button>`}
 function menu(){
-  modal(`<h2>Menü</h2><div class="mgrid">${mi('🏙️','Şehrim','mCity',income()>=5)}${mi('📋','Görevler','mQ',qReady())}${mi('📚','Katalog','mCat')}${mi('🏆','Sıralama','mRank')}${mi('💎','Mağaza','mShop')}${mi('⚙️','Ayarlar','mSet')}</div>`,[{t:'Oyuna dön',cls:'sec'}]);
+  modal(`<h2>${tx('Menü')}</h2><div class="mgrid">${mi('🏙️',tx('Şehrim'),'mCity',income()>=5)}${mi('📋',tx('Görevler'),'mQ',qReady())}${mi('📚',tx('Katalog'),'mCat')}${mi('🏆',tx('Sıralama'),'mRank')}${mi('💎',tx('Mağaza'),'mShop')}${mi('⚙️',tx('Ayarlar'),'mSet')}</div>`,[{t:tx('Oyuna dön'),cls:'sec'}]);
   const go=(id,f)=>$(id).onclick=()=>{$('ov').hidden=true;f()};
   go('mCity',()=>browse(S.map));go('mQ',quests);go('mCat',catalog);go('mRank',ranking);go('mShop',shop);go('mSet',settings);
 }
@@ -690,38 +698,41 @@ $('menuB').onclick=menu;
 $('pickB').onclick=()=>picker(false);
 $('pendB').onclick=place;
 function settings(){
-  const row=(l,k)=>`<div class="mrow"><span>${l}</span><button type="button" class="tg" data-k="${k}" aria-pressed="${!!S[k]}">${S[k]?'Açık':'Kapalı'}</button></div>`;
-  modal(`<h2>Ayarlar</h2>${row('Ses efektleri','snd')}${row('Müzik','mus')}`,[{t:'Tamam'},{t:'Baştan başla',cls:'sec',fn:()=>modal('<h2>Baştan başla?</h2><p>Bütün ilerleme ve şehrin sıfırlanır.</p>',[{t:'Sıfırla',fn:()=>{S=fresh();save();start()}},{t:'Vazgeç',cls:'sec'}])}]);
-  $('card').insertAdjacentHTML('beforeend','<p class="ver">Arrow Town · test sürümü · vidosGame</p>');
-  $('card').querySelectorAll('.tg').forEach(b=>b.onclick=()=>{const k=b.dataset.k;S[k]=!S[k];save();b.setAttribute('aria-pressed',S[k]);b.textContent=S[k]?'Açık':'Kapalı';if(k==='mus')music();else tone(660,.12,'triangle',.25)});
+  const row=(l,k)=>`<div class="mrow"><span>${l}</span><button type="button" class="tg" data-k="${k}" aria-pressed="${!!S[k]}">${S[k]?tx('Açık'):tx('Kapalı')}</button></div>`;
+  /* dil satırı: iki düğme, seçili olan basılı görünür; seçince kaydedip sayfayı yeniler */
+  const lrow=`<div class="mrow"><span>${tx('Dil')}</span><span class="lsel">${[['en','English'],['tr','Türkçe']].map(([c,n])=>`<button type="button" class="tg" data-l="${c}" aria-pressed="${lang()===c}">${n}</button>`).join('')}</span></div>`;
+  modal(`<h2>${tx('Ayarlar')}</h2>${lrow}${row(tx('Ses efektleri'),'snd')}${row(tx('Müzik'),'mus')}`,[{t:tx('Tamam')},{t:tx('Baştan başla'),cls:'sec',fn:()=>modal(`<h2>${tx('Baştan başla?')}</h2><p>${tx('Bütün ilerleme ve şehrin sıfırlanır.')}</p>`,[{t:tx('Sıfırla'),fn:()=>{const l=S.lang;S=fresh();S.lang=l;save();start()}},{t:tx('Vazgeç'),cls:'sec'}])}]);
+  $('card').insertAdjacentHTML('beforeend',`<p class="ver">${tx('Arrow Town · test sürümü · vidosGame')}</p>`);
+  $('card').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{if(S.lang===b.dataset.l)return;S.lang=b.dataset.l;save();location.reload()});
+  $('card').querySelectorAll('.tg[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;S[k]=!S[k];save();b.setAttribute('aria-pressed',S[k]);b.textContent=S[k]?tx('Açık'):tx('Kapalı');if(k==='mus')music();else tone(660,.12,'triangle',.25)});
 }
 function quests(){const q=Q();
-  const row=x=>{const d=Math.min(q[x.k],x.n),ok=d>=x.n,got=q.c.includes(x.k);return `<div class="li"><span style="font-size:24px">${got?'✅':ok?'🎁':'📌'}</span><div><b>${x.t}</b><div class="bar6"><u style="width:${d/x.n*100}%"></u></div><small>${d}/${x.n} · +${x.r} kredi</small></div><button type="button" data-k="${x.k}" ${ok&&!got?'':'disabled'}>${got?'Alındı':'Topla'}</button></div>`};
+  const row=x=>{const d=Math.min(q[x.k],x.n),ok=d>=x.n,got=q.c.includes(x.k);return `<div class="li"><span style="font-size:24px">${got?'✅':ok?'🎁':'📌'}</span><div><b>${tx(x.t)}</b><div class="bar6"><u style="width:${d/x.n*100}%"></u></div><small>${tx('{d}/{n} · +{r} kredi',{d,n:x.n,r:x.r})}</small></div><button type="button" data-k="${x.k}" ${ok&&!got?'':'disabled'}>${got?tx('Alındı'):tx('Topla')}</button></div>`};
   const all=QUESTS.every(x=>q.c.includes(x.k));
-  modal(`<h2>Günlük görevler</h2><p>Her gün yenilenir. Hepsi bitince +2 elmas.</p><div class="list">${QUESTS.map(row).join('')}${all&&!q.all?'<div class="li"><span style="font-size:24px">💎</span><div><b>Hepsi tamam!</b><small>Bonus: +2 elmas</small></div><button type="button" data-k="all">Topla</button></div>':''}</div>`,[{t:'Kapat',cls:'sec'}]);
+  modal(`<h2>${tx('Günlük görevler')}</h2><p>${tx('Her gün yenilenir. Hepsi bitince +2 elmas.')}</p><div class="list">${QUESTS.map(row).join('')}${all&&!q.all?`<div class="li"><span style="font-size:24px">💎</span><div><b>${tx('Hepsi tamam!')}</b><small>${tx('Bonus: +2 elmas')}</small></div><button type="button" data-k="all">${tx('Topla')}</button></div>`:''}</div>`,[{t:tx('Kapat'),cls:'sec'}]);
   $('card').querySelector('.list').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b||b.disabled)return;const k=b.dataset.k;
-    if(k==='all'){q.all=1;S.gems+=2;save();toast('+2 elmas');$('ov').hidden=true;dots();return}
+    if(k==='all'){q.all=1;S.gems+=2;save();toast(tx('+2 elmas'));$('ov').hidden=true;dots();return}
     const x=QUESTS.find(z=>z.k===k);q.c.push(k);S.coins+=x.r;save();coinsUI(true);tone(784,.15,'triangle',.25);quests();dots()};
 }
 function catalog(){
   const h=MAPS.map((n,m)=>{const u=unlocked(m),b=m?Math.min(built(m-1),NEED):0;
-    return `<div class="sh">${m+1}. ${n} · ${u?'Açık':`${LOC[m-1]} ${NEED} yapı (${b}/${NEED})`}</div>`+seqOf(m).map(i=>`<div class="li${u?'':' lk'}"><img src="iso/${IMGS[i].k}1.webp" alt=""><div><b>${B[i].name}</b><small>${total(B[i])} bölüm · ${POP[i]} nüfus${B[i].big?' · büyük arsa':''}</small></div><span>${u?'':'🔒'}</span></div>`).join('')}).join('');
-  modal(`<h2>Yapı kataloğu</h2><div class="list">${h}</div>`,[{t:'Kapat',cls:'sec'}]);
+    return `<div class="sh">${m+1}. ${tx(n)} · ${u?tx('Açık'):needTx('{loc} {n} yapı ({b}/{n})',m,b)}</div>`+seqOf(m).map(i=>`<div class="li${u?'':' lk'}"><img src="iso/${IMGS[i].k}1.webp" alt=""><div><b>${BN(i)}</b><small>${tx('{a} bölüm · {b} nüfus',{a:total(B[i]),b:POP[i]})}${B[i].big?tx(' · büyük arsa'):''}</small></div><span>${u?'':'🔒'}</span></div>`).join('')}).join('');
+  modal(`<h2>${tx('Yapı kataloğu')}</h2><div class="list">${h}</div>`,[{t:tx('Kapat'),cls:'sec'}]);
 }
 const RIVALS=[['Deniz K.',1840],['Ayşe Y.',1325],['Mert T.',980],['Elif S.',760],['Burak A.',540],['Zeynep D.',395],['Can Ö.',260],['Selin B.',150],['Emre K.',85],['Ece N.',40]];
-function ranking(){const me=totalPop(),L=[...RIVALS.map(([n,p])=>({n,p})),{n:'Sen',p:me,me:1}].sort((a,b)=>b.p-a.p),r=L.findIndex(x=>x.me)+1;
-  modal(`<h2>Sıralama</h2><p>Şehirler nüfusa göre. Sen <b>${r}.</b> sıradasın.</p><div class="list">${L.map((x,i)=>`<div class="li${x.me?' me':''}"><b>${i+1}</b><span>${x.n}</span><b>${x.p}</b></div>`).join('')}</div><p class="ver">Demo: diğer şehirler örnek.</p>`,[{t:'Kapat',cls:'sec'}])}
+function ranking(){const me=totalPop(),L=[...RIVALS.map(([n,p])=>({n,p})),{n:tx('Sen'),p:me,me:1}].sort((a,b)=>b.p-a.p),r=L.findIndex(x=>x.me)+1;
+  modal(`<h2>${tx('Sıralama')}</h2><p>${tx('Şehirler nüfusa göre. Sen <b>{r}.</b> sıradasın.',{r})}</p><div class="list">${L.map((x,i)=>`<div class="li${x.me?' me':''}"><b>${i+1}</b><span>${x.n}</span><b>${x.p}</b></div>`).join('')}</div><p class="ver">${tx('Demo: diğer şehirler örnek.')}</p>`,[{t:tx('Kapat'),cls:'sec'}])}
 const PACKS=[{g:50,p:'₺29,99'},{g:150,p:'₺79,99'},{g:500,p:'₺199,99'}];
 function shop(){
-  modal(`<h2>Mağaza</h2><p><span class="gems">💎 ${S.gems} elmas</span></p><div class="list">
-    ${PACKS.map((p,i)=>`<div class="li"><span style="font-size:24px">💎</span><div><b>${p.g} elmas</b><small>${p.p} · demo, ödeme alınmaz</small></div><button type="button" data-p="${i}">Al</button></div>`).join('')}
-    <div class="li"><span style="font-size:24px">🔁</span><div><b>10 elmas → 20 kredi</b><small>Elmasını krediye çevir</small></div><button type="button" data-x="1" ${S.gems>=10?'':'disabled'}>Çevir</button></div>
-    <div class="li"><span style="font-size:24px">▶️</span><div><b>Reklam izle</b><small>+2 kredi</small></div><button type="button" data-a="1">İzle</button></div>
-    <div class="li"><span style="font-size:24px">🚫</span><div><b>Reklamları kaldır</b><small>₺89,99 · demo</small></div><button type="button" data-n="1" ${S.noAds?'disabled':''}>${S.noAds?'Alındı':'Al'}</button></div></div>`,[{t:'Kapat',cls:'sec'}]);
+  modal(`<h2>${tx('Mağaza')}</h2><p><span class="gems">${tx('💎 {n} elmas',{n:S.gems})}</span></p><div class="list">
+    ${PACKS.map((p,i)=>`<div class="li"><span style="font-size:24px">💎</span><div><b>${tx('{n} elmas',{n:p.g})}</b><small>${tx('{p} · demo, ödeme alınmaz',{p:tx(p.p)})}</small></div><button type="button" data-p="${i}">${tx('Al')}</button></div>`).join('')}
+    <div class="li"><span style="font-size:24px">🔁</span><div><b>${tx('10 elmas → 20 kredi')}</b><small>${tx('Elmasını krediye çevir')}</small></div><button type="button" data-x="1" ${S.gems>=10?'':'disabled'}>${tx('Çevir')}</button></div>
+    <div class="li"><span style="font-size:24px">▶️</span><div><b>${tx('Reklam izle')}</b><small>${tx('+2 kredi')}</small></div><button type="button" data-a="1">${tx('İzle')}</button></div>
+    <div class="li"><span style="font-size:24px">🚫</span><div><b>${tx('Reklamları kaldır')}</b><small>${tx('₺89,99 · demo')}</small></div><button type="button" data-n="1" ${S.noAds?'disabled':''}>${S.noAds?tx('Alındı'):tx('Al')}</button></div></div>`,[{t:tx('Kapat'),cls:'sec'}]);
   $('card').querySelector('.list').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
     if(b.dataset.p){S.gems+=PACKS[+b.dataset.p].g;save();tone(880,.2,'triangle',.25);shop();return}
     if(b.dataset.x){S.gems-=10;S.coins+=20;save();coinsUI(true);shop();return}
-    if(b.dataset.a){$('ov').hidden=true;rewardAd(()=>{S.coins+=2;save();coinsUI(true);toast('+2 kredi');shop()});return}
+    if(b.dataset.a){$('ov').hidden=true;rewardAd(()=>{S.coins+=2;save();coinsUI(true);toast(tx('+2 kredi'));shop()});return}
     if(b.dataset.n){S.noAds=true;save();shop()}};
 }
 /* önizleme: bütün haritaları tam kapasite doldurur; gerçek şehir bellekte durur, kapatınca aynen geri gelir */
@@ -733,23 +744,27 @@ function previewOff(){if(!PV)return;S=JSON.parse(PV);PV=null;save()}
 /* şehrim: 6 harita sekmesi; kilitli haritalar önizlenir; arsa ve genişleme burada da açılır; gelir burada toplanır */
 function browse(m){
   openCity(m,'browse');
-  const tb=$('tabs');tb.innerHTML=MAPS.map((n,k)=>`<button type="button" class="tab${k===m?' on':''}${unlocked(k)?'':' lk'}" data-m="${k}">${unlocked(k)?'':'🔒 '}${n}</button>`).join('');
+  const tb=$('tabs');tb.innerHTML=MAPS.map((n,k)=>`<button type="button" class="tab${k===m?' on':''}${unlocked(k)?'':' lk'}" data-m="${k}">${unlocked(k)?'':'🔒 '}${tx(n)}</button>`).join('');
   tb.onclick=e=>{const b=e.target.closest('.tab');if(b)browse(+b.dataset.m)};
   sizeMap(1.6);const u=unlocked(m);
   const draw=()=>{$('map').innerHTML=mapSVG(m,u?{tags:true,bi:-1,showOpen:true}:{fog:false})+(u?'':'<rect class="lockmask" width="1344" height="756"/>')};draw();
-  if(u)cityHead(m);else{$('cTitle').textContent=MAPS[m];$('cSub').textContent=`Kilitli · ${LOC[m-1]} ${NEED} yapı tamamla (${Math.min(built(m-1),NEED)}/${NEED})`}
+  if(u)cityHead(m);else{$('cTitle').textContent=MN(m);$('cSub').textContent=tx('Kilitli · {x}',{x:needTx('{loc} {n} yapı tamamla ({b}/{n})',m,Math.min(built(m-1),NEED))})}
   requestAnimationFrame(()=>{const w=$('mapwrap');w.scrollLeft=(w.scrollWidth-w.clientWidth)/2;w.scrollTop=(w.scrollHeight-w.clientHeight)/2});
   if(u)$('map').onclick=e=>{const t=e.target.closest('.ptag');if(t){buyPlot(m,+t.dataset.i,()=>browse(m));return}if(e.target.closest('.fog'))buyExp(m,()=>browse(m))};
   const v=income();
-  $('cfoot').innerHTML=`<div class="cstat"><div><b>${totalPop()}</b>toplam nüfus</div><div><b>${incRate().toFixed(1)}/sa</b>şehir geliri</div></div>
-    <button class="btn ad" id="incB" type="button" ${v<1?'disabled':''}>Şehir gelirini topla · +${v} kredi</button>
-    ${u&&m!==S.map?`<button class="btn sec" id="hereB" type="button">Bu haritada inşa et</button>`:''}${PV||location.hash==='#onizleme'?`<button class="btn sec" id="pvB" type="button">${PV?'↩ Gerçek şehrime dön':'👁 Önizleme: tüm haritaları doldur'}</button>`:''}<button class="btn" id="backG" type="button">Oyuna dön</button>`;
-  $('incB').onclick=()=>{const v=income();if(v<1)return;S.coins+=v;S.it=Date.now();save();coinsUI(true);tone(880,.18,'triangle',.25);toast('+'+v+' kredi şehir geliri');dots();browse(m)};
+  $('cfoot').innerHTML=`<div class="cstat"><div><b>${totalPop()}</b>${tx('toplam nüfus')}</div><div><b>${incRate().toFixed(1)}${tx('/sa')}</b>${tx('şehir geliri')}</div></div>
+    <button class="btn ad" id="incB" type="button" ${v<1?'disabled':''}>${tx('Şehir gelirini topla · +{n} kredi',{n:v})}</button>
+    ${u&&m!==S.map?`<button class="btn sec" id="hereB" type="button">${tx('Bu haritada inşa et')}</button>`:''}${PV||location.hash==='#onizleme'?`<button class="btn sec" id="pvB" type="button">${PV?tx('↩ Gerçek şehrime dön'):tx('👁 Önizleme: tüm haritaları doldur')}</button>`:''}<button class="btn" id="backG" type="button">${tx('Oyuna dön')}</button>`;
+  $('incB').onclick=()=>{const v=income();if(v<1)return;S.coins+=v;S.it=Date.now();save();coinsUI(true);tone(880,.18,'triangle',.25);toast(tx('+{n} kredi şehir geliri',{n:v}));dots();browse(m)};
   if($('hereB'))$('hereB').onclick=()=>{S.map=m;save();closeCity();picker(true)};
   if($('pvB'))$('pvB').onclick=()=>{if(PV)previewOff();else previewOn();browse(m)};
   $('backG').onclick=()=>{previewOff();closeCity()};
 }
-/* ---------- açılış: doğrudan 1. bölüm ---------- */
+/* ---------- açılış: sabit HTML metinleri seçili dile çevrilir, sonra doğrudan oyuna girilir ---------- */
+document.documentElement.lang=lang();
+$('pickB').textContent='🏗️ '+tx('Bina seç');$('redoB').lastChild.textContent=tx('Yeniden');
+$('hintB').childNodes[1].textContent=tx('İpucu')+' ';
+$('hearts').setAttribute('aria-label',tx('Can'));$('menuB').setAttribute('aria-label',tx('Menü'));$('scene').setAttribute('aria-label',tx('İnşa edilen bina'));
 start();
 dots();
 }
