@@ -608,6 +608,18 @@ function mapSVG(m,o){o=o||{};const P=plots(m),st=MS(m),op=OS(m),order=P.map((p,i
 function cityHead(m){const st=MS(m);let pop=0,nb=0;st.forEach(v=>{if(v){nb++;pop+=POP[v.bi]}});$('cTitle').textContent=MN(m);$('cSub').textContent=tx('{a} yapı · {b} nüfus',{a:nb,b:pop})}
 function focusXY(x,y,smooth){const w=$('mapwrap'),k=$('map').clientWidth/1344;w.scrollTo({left:x*k-w.clientWidth/2,top:(y-60)*k-w.clientHeight/2,behavior:smooth?'smooth':'auto'})}
 function sizeMap(z){const w=$('mapwrap');const s=Math.max(w.clientWidth*z,w.clientHeight*1344/756);$('map').style.width=s+'px'}
+/* şehir haritasını iki parmakla (ya da Ctrl+tekerlek) yakınlaştır/uzaklaştır */
+let mapZ=1.6;
+(function(){const w=$('mapwrap'),mp=$('map');let d0=0,z0=1,cx=0,cy=0;
+  const lim=()=>[Math.max(w.clientWidth,w.clientHeight*1344/756),w.clientWidth*4.5];
+  const zoomTo=(wd,fx,fy)=>{const[lo,hi]=lim();wd=Math.min(hi,Math.max(lo,wd));const old=mp.clientWidth||wd,r=wd/old,sl=w.scrollLeft,st=w.scrollTop;
+    mp.style.width=wd+'px';w.scrollLeft=(sl+fx)*r-fx;w.scrollTop=(st+fy)*r-fy;mapZ=wd/w.clientWidth};
+  const pt=t=>{const b=w.getBoundingClientRect();return[(t[0].clientX+t[1].clientX)/2-b.left,(t[0].clientY+t[1].clientY)/2-b.top,Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)]};
+  w.addEventListener('touchstart',e=>{if(!w.classList.contains('browse')||e.touches.length!==2)return;const p=pt(e.touches);d0=p[2];z0=mp.clientWidth},{passive:true});
+  w.addEventListener('touchmove',e=>{if(!w.classList.contains('browse')||e.touches.length!==2||!d0)return;e.preventDefault();const p=pt(e.touches);zoomTo(z0*p[2]/d0,p[0],p[1])},{passive:false});
+  w.addEventListener('touchend',e=>{if(e.touches.length<2)d0=0});
+  w.addEventListener('wheel',e=>{if(!w.classList.contains('browse')||!e.ctrlKey)return;e.preventDefault();const b=w.getBoundingClientRect();zoomTo(mp.clientWidth*Math.exp(-e.deltaY*.01),e.clientX-b.left,e.clientY-b.top)},{passive:false});
+})();
 function openCity(m,mode){$('city').hidden=false;$('tabs').hidden=mode!=='browse';$('mapwrap').classList.toggle('browse',mode!=='place');$('mapwrap').onpointerdown=null;$('map').onclick=null;cityHead(m)}
 const closeCity=()=>{$('city').hidden=true;$('tabs').hidden=true;$('mapwrap').onpointerdown=null;$('map').onclick=null};
 /* arsa ve genişleme satın alma (Şehrim'de ve "arsa yok" durumunda ortak) */
@@ -750,7 +762,7 @@ function browse(m){
   openCity(m,'browse');
   const tb=$('tabs');tb.innerHTML=MAPS.map((n,k)=>`<button type="button" class="tab${k===m?' on':''}${unlocked(k)?'':' lk'}" data-m="${k}">${unlocked(k)?'':'🔒 '}${tx(n)}</button>`).join('');
   tb.onclick=e=>{const b=e.target.closest('.tab');if(b)browse(+b.dataset.m)};
-  sizeMap(1.6);const u=unlocked(m);
+  sizeMap(mapZ);const u=unlocked(m);
   const draw=()=>{$('map').innerHTML=mapSVG(m,u?{tags:true,bi:-1,showOpen:true}:{fog:false})+(u?'':'<rect class="lockmask" width="1344" height="756"/>')};draw();
   if(u)cityHead(m);else{$('cTitle').textContent=MN(m);$('cSub').textContent=tx('Kilitli · {x}',{x:needTx('{loc} {n} yapı tamamla ({b}/{n})',m,Math.min(built(m-1),NEED))})}
   requestAnimationFrame(()=>{const w=$('mapwrap');w.scrollLeft=(w.scrollWidth-w.clientWidth)/2;w.scrollTop=(w.scrollHeight-w.clientHeight)/2});
